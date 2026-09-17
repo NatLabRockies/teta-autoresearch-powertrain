@@ -1,0 +1,6 @@
+rows 1,638,466  journeys 15,247  held out 327,647
+rf: /home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/models/rf
+  rate rmse: all links 0.013277  held out 0.013345  training 0.013259 GGE/mi
+cnn: /home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/models/cnn
+  rate rmse: all links 0.006751  held out 0.006902  training 0.006712 GGE/mi
+wrote /home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/baselines.parquet  (1,638,466 rows)

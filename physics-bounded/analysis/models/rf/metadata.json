@@ -1,0 +1,118 @@
+{
+  "vehicle": {
+    "vehicle_description": "2017 Chevrolet Bolt | random forest retrained on the physics-bounded split",
+    "powertrain_type": "BEV",
+    "make": "chevrolet",
+    "model": "bolt",
+    "year": 2017,
+    "variant": "physics-bounded-split",
+    "mass_lbs": null,
+    "fuel_type": null,
+    "drivetrain": null,
+    "engine": null,
+    "trim": null
+  },
+  "contract": {
+    "feature_set": [
+      {
+        "name": "speed_mph",
+        "units": "mph",
+        "dtype": "float32",
+        "constraints": {
+          "lower": 0.0,
+          "upper": 120.0
+        }
+      },
+      {
+        "name": "grade_pct",
+        "units": "percent",
+        "dtype": "float32",
+        "constraints": {
+          "lower": -30.0,
+          "upper": 30.0
+        }
+      },
+      {
+        "name": "distance_mi",
+        "units": "miles",
+        "dtype": "float32",
+        "constraints": {
+          "lower": 0.0,
+          "upper": null
+        }
+      }
+    ],
+    "distance": {
+      "name": "distance_mi",
+      "units": "miles",
+      "dtype": "float32",
+      "constraints": {
+        "lower": null,
+        "upper": null
+      }
+    },
+    "target": [
+      {
+        "name": "energy_gge",
+        "units": "gallons_gasoline",
+        "dtype": "float32",
+        "constraints": {
+          "lower": null,
+          "upper": null
+        }
+      }
+    ],
+    "predict_method": "rate",
+    "real_world_adjustment_factor": 1.0
+  },
+  "estimator": {
+    "estimator_type": "ONNXEstimator",
+    "model_file": "model.onnx",
+    "architecture_tag": "random_forest",
+    "input_spec": {
+      "lookback": 0,
+      "grouping_column": null,
+      "pad_strategy": "repeat_first"
+    },
+    "estimator_sha256": "df5afe878245d38eacd8bb5b97ec8d9182695f73fc746d1ebe5088ee7002b9ea"
+  },
+  "provenance": {
+    "source": null,
+    "training": {
+      "test_size": 0.2,
+      "validation_size": null,
+      "random_seed": 42,
+      "trip_column": "trip_id",
+      "trained_date": "2026-09-02"
+    }
+  },
+  "errors": {
+    "estimator_errors": {
+      "error_by_target": {
+        "energy_gge": {
+          "link_root_mean_squared_error": 0.0005992659609410537,
+          "link_norm_root_mean_squared_error": 1.3094397112926175,
+          "link_weighted_relative_percent_difference": 0.7282499700458953,
+          "net_error": -0.0017728271666657897,
+          "actual_dist_per_energy": 141.10271070234896,
+          "pred_dist_per_energy": 141.35330200195312,
+          "real_world_pred_dist_per_energy": 141.35330200195312,
+          "trip_relative_percent_difference": 0.5143697292428259,
+          "trip_weighted_relative_percent_difference": 0.17088236642814159,
+          "trip_root_mean_squared_error": 0.0030371193540129847,
+          "trip_norm_root_mean_squared_error": 0.29917924325653295,
+          "link_negative_log_likelihood": null,
+          "link_continuous_ranked_probability_score": null,
+          "link_prediction_interval_coverage_probability": null,
+          "trip_negative_log_likelihood": null,
+          "trip_continuous_ranked_probability_score": null,
+          "trip_prediction_interval_coverage_probability": null
+        }
+      }
+    }
+  },
+  "routee_version": "2.0.2",
+  "schema_version": 2,
+  "model_key": "chevrolet/bolt_bev/2017/rf_physics-bounded-split_fe510e40",
+  "model_digest": "sha256:d5bfb779d2782f8204b3d688e4d33989ebc4a57d177c3bbdbc0399b11ec2445a"
+}
