@@ -28,3 +28,6 @@ __pycache__/
 # studies/<study>/img/; anything else regenerates from its script.
 studies/**/*.png
 !studies/*/img/*.png
+
+# Trained models are not committed; each study says how to regenerate them.
+studies/**/*.onnx

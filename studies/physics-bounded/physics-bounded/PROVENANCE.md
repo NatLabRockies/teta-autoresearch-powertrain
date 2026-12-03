@@ -160,7 +160,9 @@ Stated plainly, because nothing here should be read as stronger than it is.
 - `physics_pass` is a check on the synthetic sweep, not a proof of correctness on real roads.
 - The `analysis/` directory was **not** part of the import — it was local scratch, gitignored in
   the source tree and never committed there. It was added to this archive afterwards in its own
-  commit (`0cf01a0`); the 40 MB `baselines.parquet` it writes is still not committed.
+  commit (`65e3069`). The 40 MB `baselines.parquet`, the retrained `model.onnx` baselines and the
+  figures it produces are not committed; [the study README](../README.md#regenerating-the-analysis-artifacts)
+  says how to regenerate them.
 - The model's own pretraining is not controlled and cannot be.
 
 ## Archive copy
