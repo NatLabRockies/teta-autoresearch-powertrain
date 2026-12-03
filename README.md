@@ -49,6 +49,9 @@ studies/<study>/
   commit, what the session was given, operator prompts, the dataset checksum, and the limits of
   what it shows.
 - Raw session transcripts are committed verbatim through Git LFS, so cloning needs `git lfs`.
+- **Images only when shown.** Commit a PNG only if a markdown file displays it, and put it in
+  `studies/<study>/img/`. `.gitignore` ignores every other PNG under `studies/`, so figures a script
+  can regenerate stay out of the repository.
 
 ## Adding a study
 

@@ -29,7 +29,7 @@ Reported by the tree's own harness. There is no independent audit of this study.
 directory | description
 --- | ---
 [physics-bounded/](physics-bounded/PROVENANCE.md) | imported session tree, full history; start with its `PROVENANCE.md`
-[physics-bounded/analysis/](physics-bounded/analysis/) | post-hoc analysis: RF/CNN baselines, physics fit, hill diagnostics, figures (added after the session in `0cf01a0`)
+[physics-bounded/analysis/](physics-bounded/analysis/) | post-hoc analysis: RF/CNN baselines, physics fit, hill diagnostics (added after the session in `0cf01a0`). Figures are not committed; `analysis/plots.py` writes them to `analysis/figures/`
 study.toml | harness version pin and session manifest
 
 ```bash

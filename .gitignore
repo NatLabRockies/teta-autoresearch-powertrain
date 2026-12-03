@@ -23,3 +23,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+
+# Images are committed only when a markdown file shows them. Keep those in
+# studies/<study>/img/; anything else regenerates from its script.
+studies/**/*.png
+!studies/*/img/*.png
