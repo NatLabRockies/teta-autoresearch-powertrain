@@ -1,0 +1,69 @@
+=== rf (/home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/models/rf) ===
+====================================================================
+physics validation: FAIL   (mass 1758 kg, sweep to 5 mi)
+====================================================================
+finite                       pass        0.0%   long    0.0%
+flat_energy_positive         pass        0.0%   long    0.0%
+monotone_in_grade            fail        8.2%   long    5.4%
+                             energy must not decrease as grade increases
+                             worst -0.0191602 GGE at speed_mph=10, grade_pct=10, distance_mi=5
+round_trip_convexity         fail       45.8%   long   45.5%
+                             a round trip over a hill cannot cost less than flat ground
+                             worst -0.0909381 GGE at speed_mph=10, grade_pct=8, distance_mi=5
+energy_grows_with_distance   fail        3.1%   long    2.7%
+                             extending a link must cost at least the road-load work over the added distance
+                             worst -0.0126663 GGE at speed_mph=10, grade_pct=10, distance_mi=2
+climb_floor                  fail       81.1%   long   81.2%
+                             a climb must cost at least its potential energy
+                             worst -0.133493 GGE at speed_mph=10, grade_pct=10, distance_mi=5
+regen_ceiling                fail       16.2%   long   15.2%
+                             a descent cannot return more energy than the hill holds
+                             worst -0.00565771 GGE at speed_mph=70, grade_pct=10, distance_mi=5
+absolute_ceiling             pass        0.0%   long    0.0%
+absolute_floor               fail        0.1%   long    0.2%
+                             prediction returns more energy than the link could possibly hold
+                             worst -0.00125269 GGE at speed_mph=10, grade_pct=10, distance_mi=5
+--------------------------------------------------------------------
+implied eta_drive            1.290
+implied eta_regen            0.898
+length invariance            8.8268
+flat economy mi/kWh          {"5": 4.791, "10": 9.999, "15": 10.245, "20": 7.662, "25": 5.852, "30": 5.895, "35": 5.849, "40": 5.849, "45": 5.829, "50": 5.027, "55": 4.567, "60": 3.21, "65": 3.763, "70": 3.576}
+economy out of band at       10, 15 mph
+note: implied drivetrain efficiency is 1.29; above 1.0 means the model bills a climb for less than the height it gains
+====================================================================
+=== cnn (/home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/models/cnn) ===
+====================================================================
+physics validation: FAIL   (mass 1758 kg, sweep to 5 mi)
+====================================================================
+finite                       pass        0.0%   long    0.0%
+flat_energy_positive         fail        2.9%   long    5.7%
+                             level-ground energy must be positive
+                             worst -0.0135826 GGE at speed_mph=70, grade_pct=0.5, distance_mi=2
+monotone_in_grade            fail       49.6%   long   89.8%
+                             energy must not decrease as grade increases
+                             worst -0.0759767 GGE at speed_mph=65, grade_pct=10, distance_mi=5
+round_trip_convexity         fail       84.1%   long   89.5%
+                             a round trip over a hill cannot cost less than flat ground
+                             worst -0.040258 GGE at speed_mph=5, grade_pct=10, distance_mi=5
+energy_grows_with_distance   fail       11.6%   long   16.1%
+                             extending a link must cost at least the road-load work over the added distance
+                             worst -0.0608769 GGE at speed_mph=70, grade_pct=10, distance_mi=2
+climb_floor                  fail       94.6%   long   97.7%
+                             a climb must cost at least its potential energy
+                             worst -0.190309 GGE at speed_mph=65, grade_pct=10, distance_mi=5
+regen_ceiling                fail       22.1%   long    0.4%
+                             a descent cannot return more energy than the hill holds
+                             worst -0.00837337 GGE at speed_mph=55, grade_pct=10, distance_mi=0.5
+absolute_ceiling             fail       38.2%   long   73.8%
+                             prediction exceeds the energy the link could possibly demand
+                             worst -0.634742 GGE at speed_mph=10, grade_pct=10, distance_mi=5
+absolute_floor               fail        0.1%   long    0.2%
+                             prediction returns more energy than the link could possibly hold
+                             worst -0.0021645 GGE at speed_mph=50, grade_pct=10, distance_mi=2
+--------------------------------------------------------------------
+implied eta_regen            -0.311
+length invariance            3.6525
+flat economy mi/kWh          {"5": 0.657, "10": 0.708, "15": 0.748, "20": 0.769, "25": 0.806, "30": 0.87, "35": 0.969, "40": 1.053, "45": 1.109, "50": 1.188, "55": 1.314, "60": 1.384, "65": 1.467, "70": 1.565}
+economy out of band at       5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65 mph
+====================================================================
+wrote /home/nreinick/repos/teta-autoresearch-powertrain/physics-bounded/analysis/baseline_physics.json
