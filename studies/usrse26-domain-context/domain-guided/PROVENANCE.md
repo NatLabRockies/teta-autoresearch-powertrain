@@ -114,7 +114,7 @@ Byte-identical to the file both arms used and to the one the previous pair of tr
 scores are comparable across runs.
 
 Simulated 1 Hz drive-cycle traces for a 2017 Chevy Bolt, aggregated to road segments. Schema in
-[`../data/README.md`](../data/README.md).
+[`data/README.md`](../../../data/README.md).
 
 `data` in this directory is a **symlink**, committed as a symlink (git mode `120000`) — 40 bytes
 of path text, no data. It points at an absolute path on the machine that ran the study and will
@@ -149,6 +149,9 @@ HEAD.
 Those commits carry their file paths at the tree root, not under `domain-guided/`, so `git log
 domain-guided/` shows only the import. The history is addressable through its tag:
 
+The import landed at `domain-guided/`; it was moved to `studies/usrse26-domain-context/domain-guided/` when the
+repository was reorganized into studies.
+
 ```bash
 git log --oneline import/domain-guided-bev-aug26
 ```
@@ -158,7 +161,7 @@ isolation. Re-sync later with:
 
 ```bash
 git fetch domain-guided-src main
-git merge -X subtree=domain-guided domain-guided-src/main
+git merge -X subtree=studies/usrse26-domain-context/domain-guided domain-guided-src/main
 ```
 
 Never add this archive as a remote *inside* the tree — that would give the tree a remote and

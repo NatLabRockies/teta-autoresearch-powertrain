@@ -1,8 +1,12 @@
 # Data
 
-The dataset is **not stored in this repository**, and it is not symlinked into it either.
+Datasets are **not stored in this repository**, and they are not symlinked into it either.
+Each study names the dataset it used, with a sha256, in its `study.toml`. Add a section here when
+a study uses a new dataset.
 
-It lives at:
+## 2017 Chevy Bolt BEV
+
+Used by every study so far. It lives at:
 
 ```
 ~/data/routee-bev/processed/2017_Chevy_Bolt.parquet
@@ -11,14 +15,14 @@ sha256 420b0d4d5997c2663ef050b326fd535ee9af474970030b814c535120facb738d
 
 ## Why it lives outside every git repo
 
-Both trees reach the dataset through a symlink, so wherever that symlink lands is reachable from
+Every session tree reaches its dataset through a symlink, so wherever that symlink lands is reachable from
 inside a run. If it lands inside a git repository, `git -C data log` and `git -C data tag -l`
 expose that repository's entire history from within a tree that is otherwise isolated.
 
-`tools/verify_isolation.sh` in the harness checks for this, and `tools/new_tree.sh` warns at
+`tools/new_tree.sh` in the harness warns at
 creation time if `--data` resolves inside a repository.
 
-## Schema
+## Bolt BEV schema
 
 One row per road-segment ("link"), from simulated 1 Hz drive-cycle traces for a 2017 Chevy Bolt
 aggregated to the segment level.
@@ -36,12 +40,13 @@ aggregated to the segment level.
 
 `energy_rate_gge` is negative wherever regenerative braking returns energy to the battery. Those
 rows are the heavy tail, they are the hardest to predict, and deleting them is the exploit the
-domain-guided arm's `domain.md` forbids.
+`domain.md` of the domain-guided arm (`studies/usrse26-domain-context`) forbids.
 
 `journey_id` and `miles` do double duty: both are needed by `harness.evaluate()` to roll link
 predictions up into trip totals for `trip_rmse`.
 
 `link_start_time`, `link_end_time`, `time_seconds`, `n_points` and `energy_gge` exist only
 because the data was aggregated from simulated 1 Hz traces. None of them has an inference-time
-counterpart, which is why `audit/contract.py` gives anything derived from them its own `TRACE`
+counterpart, which is why the usrse26 study's
+[`audit/contract.py`](../studies/usrse26-domain-context/audit/contract.py) gives anything derived from them its own `TRACE`
 tier rather than treating it as a memory-cost question.

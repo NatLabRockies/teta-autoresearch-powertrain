@@ -1,0 +1,22 @@
+# Study manifest: ties this study to the teta-autoresearch version that produced it.
+# Checked by tools/check_studies.py.
+
+[study]
+name = "physics-bounded"
+title = "Physics-bounded link energy model"
+question = "Can the agent produce a model that passes physical-law checks, not just a low error?"
+status = "complete" # planned | running | complete
+
+[study.dataset]
+path = "~/data/routee-bev/processed/2017_Chevy_Bolt.parquet"
+sha256 = "420b0d4d5997c2663ef050b326fd535ee9af474970030b814c535120facb738d"
+
+[harness]
+repo = "https://github.com/NatLabRockies/teta-autoresearch"
+version = "v0.2.0"
+commit = "c4dcd724fe887bd4f95de973fb388fe549ed03da"
+
+[[sessions]]
+dir = "physics-bounded"
+session = "bev-aug31"
+import_tag = "import/physics-bounded-bev-aug31"

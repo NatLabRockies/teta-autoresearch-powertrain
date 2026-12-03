@@ -5,13 +5,13 @@ data/raw
 data/processed
 *.parquet
 
-# pixi environments (audit/ has its own, built from the arms' lockfile)
+# pixi environments (each study audit has its own, built from the arms' lockfile)
 .pixi/*
 !.pixi/config.toml
 
 # Trained models the audit caches between runs — rebuilt by `run_audit.py`
-audit/cache/
-audit/results/run.log
+studies/*/audit/cache/
+studies/*/audit/results/run.log
 
 __pycache__/
 *.pyc
@@ -23,3 +23,11 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+
+# Images are committed only when a markdown file shows them. Keep those in
+# studies/<study>/img/; anything else regenerates from its script.
+studies/**/*.png
+!studies/*/img/*.png
+
+# Trained models are not committed; each study says how to regenerate them.
+studies/**/*.onnx
