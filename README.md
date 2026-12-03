@@ -1,0 +1,86 @@
+# teta-autoresearch-powertrain
+
+Experiment provenance for applying [`teta-autoresearch`](https://github.com/NatLabRockies/teta-autoresearch)
+to vehicle powertrain energy modeling.
+
+Each run of the harness is a **session**: an agent proposing, running and judging experiments in
+its own tree, with every experiment recorded as a commit. Sessions are grouped into **studies**.
+A study is one question, the sessions run to answer it, and any analysis or audit built on them.
+Each study pins the `teta-autoresearch` version that produced its sessions, so a result can be
+traced back to the exact harness that made it as the harness keeps changing.
+
+## Studies
+
+| study | question | sessions | teta-autoresearch | status |
+| --- | --- | --- | --- | --- |
+| [usrse26-domain-context](studies/usrse26-domain-context/README.md) | Without domain constraints, does the agent optimize metric shortcuts instead of deployable models? (US-RSE 2026 talk) | `unguided`, `domain-guided` | `v0.1.0` (`4cc0f77`) | complete |
+| [physics-bounded](studies/physics-bounded/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `physics-bounded` | `v0.2.0` (`c4dcd72`) | complete |
+
+## Layout
+
+```
+README.md                 this index
+data/README.md            datasets used by studies (the data itself is never in a git repo)
+tools/check_studies.py    checks every study.toml against its sessions and tags
+studies/<study>/
+  README.md               the study's question, setup and findings
+  study.toml              harness version + commit, dataset checksum, sessions
+  <session>/              imported session tree, with PROVENANCE.md and TEMPLATE_COMMIT
+  ...                     study-level analysis or audit, e.g. audit/, img/
+```
+
+## Conventions
+
+- **Sessions never run inside this repository.** Each runs in its own directory (e.g.
+  `~/routee-autoresearch-runs/<session>`) and is imported once complete. The tree stays where it
+  ran. Never add this repository as a remote inside a tree: that exposes every other session's
+  history to it.
+- **History is kept.** A session's commits are merged into this repository and tagged
+  `import/<session-dir>-<session-tag>`. Its commits carry paths at the tree root, so read its
+  history through the tag (`git log --oneline import/unguided-bev-aug25`), not with `git log <dir>`.
+- **Version pin.** `teta-autoresearch` writes its own commit into each new tree's
+  `TEMPLATE_COMMIT`. A study's `study.toml` records the harness release tag and full commit, and
+  `tools/check_studies.py` checks that they agree with every session's `TEMPLATE_COMMIT`.
+  Sessions in one study should share a harness version. If one must differ, give it a
+  `harness_commit` in its `[[sessions]]` entry and say why in the study README.
+- **Provenance per session.** Each imported tree gets a `PROVENANCE.md`. It records the scaffold
+  commit, what the session was given, operator prompts, the dataset checksum, and the limits of
+  what it shows.
+- Raw session transcripts are committed verbatim through Git LFS, so cloning needs `git lfs`.
+
+## Adding a study
+
+1. Tag the harness version you will use, if it is not tagged yet. Then scaffold each session from
+   it:
+   ```bash
+   git -C ~/repos/teta-autoresearch switch --detach v0.2.0
+   ~/repos/teta-autoresearch/tools/new_tree.sh ~/routee-autoresearch-runs/<session-dir> --data ~/data/routee-bev
+   ```
+2. Run each session in its own directory, outside this repository.
+3. Import each finished tree under the study folder, keeping its history:
+   ```bash
+   git remote add <session-dir>-src ~/routee-autoresearch-runs/<session-dir>
+   git fetch <session-dir>-src main
+   git merge -s ours --no-commit --allow-unrelated-histories <session-dir>-src/main
+   git read-tree --prefix=studies/<study>/<session-dir>/ -u <session-dir>-src/main
+   git commit -m "import <session-dir> (<session-tag>)"
+   git tag -a import/<session-dir>-<session-tag> <session-dir>-src/main -m "..."
+   ```
+   Later re-syncs use `git merge -X subtree=studies/<study>/<session-dir> <session-dir>-src/main`.
+4. Write `studies/<study>/study.toml` (copy an existing one), the study `README.md`, and a
+   `PROVENANCE.md` per session. Add the study to the table above. If the study uses a new
+   dataset, describe it in [data/README.md](data/README.md).
+5. Check (needs Python 3.11+; any study's pixi env works):
+   ```bash
+   pixi run --manifest-path studies/usrse26-domain-context/audit/pixi.toml \
+     python tools/check_studies.py --harness ~/repos/teta-autoresearch
+   ```
+
+## Acknowledgments
+
+This software is built on the "autoresearch" software by github user karpathy available
+[here](https://github.com/karpathy/autoresearch) and distributed under the MIT license.
+
+## Metadata
+
+NLR Software Record # SWR 26-090.

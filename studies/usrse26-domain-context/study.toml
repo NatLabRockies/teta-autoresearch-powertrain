@@ -1,0 +1,27 @@
+# Study manifest: ties this study to the teta-autoresearch version that produced it.
+# Checked by tools/check_studies.py.
+
+[study]
+name = "usrse26-domain-context"
+title = "Steering an LLM AutoResearch Loop with Domain Context (US-RSE 2026)"
+question = "Without domain constraints, does the agent optimize metric shortcuts instead of deployable models?"
+status = "complete" # planned | running | complete
+
+[study.dataset]
+path = "~/data/routee-bev/processed/2017_Chevy_Bolt.parquet"
+sha256 = "420b0d4d5997c2663ef050b326fd535ee9af474970030b814c535120facb738d"
+
+[harness]
+repo = "https://github.com/NatLabRockies/teta-autoresearch"
+version = "v0.1.0"
+commit = "4cc0f7774b3d0d097e3a99a85a1bf6651f53a4a5"
+
+[[sessions]]
+dir = "unguided"
+session = "bev-aug25"
+import_tag = "import/unguided-bev-aug25"
+
+[[sessions]]
+dir = "domain-guided"
+session = "bev-aug26"
+import_tag = "import/domain-guided-bev-aug26"
