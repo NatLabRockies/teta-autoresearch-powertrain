@@ -4,8 +4,8 @@ The t=0 record for this tree, plus what the archive copy does and does not guara
 Written at import time from the tree's own history.
 
 **Read this first: this tree is not an isolated arm.** Unlike
-[`../unguided`](../unguided/PROVENANCE.md) and
-[`../domain-guided`](../domain-guided/PROVENANCE.md), it was deliberately given the other two
+[`unguided`](../../usrse26-domain-context/unguided/PROVENANCE.md) and
+[`domain-guided`](../../usrse26-domain-context/domain-guided/PROVENANCE.md), it was deliberately given the other two
 trees' findings, by operator instruction, and it took them — the transcript audit records reads
 of both `../unguided/learnings.md` and `../domain-guided/learnings.md`. It is a follow-on
 investigation, not a third sample of the same design. Do not put it in a table beside the other
@@ -64,7 +64,7 @@ not clipped into the legal range.
 ## Results
 
 Reported metrics, produced by this tree's own harness. There is **no independent audit of this
-tree** — [`../audit/`](../audit/README.md) covers the `unguided` and `domain-guided` arms only.
+tree** — [`usrse26-domain-context/audit/`](../../usrse26-domain-context/audit/README.md) covers the `unguided` and `domain-guided` arms only.
 
 | | rmse | trip_rmse | physics_pass | length_invariance |
 | --- | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Verified byte-identical at import time to the file the `unguided` and `domain-gu
 so link and trip errors are comparable across trees even though the design is not.
 
 Simulated 1 Hz drive-cycle traces for a 2017 Chevy Bolt, aggregated to road segments. Schema in
-[`../data/README.md`](../data/README.md).
+[`data/README.md`](../../../data/README.md).
 
 `data` in this directory is a **symlink**, committed as a symlink (git mode `120000`) — 30 bytes
 of path text, no data. It points at an absolute path on the machine that ran the study and will
@@ -158,9 +158,9 @@ Stated plainly, because nothing here should be read as stronger than it is.
   sweep cells holding at least 30 real links. A passing model is passing *against that
   calibration*.
 - `physics_pass` is a check on the synthetic sweep, not a proof of correctness on real roads.
-- The `analysis/` directory that existed in the working tree at import is **not** included — it
-  is local scratch (plots, cached checkpoints), gitignored in the source tree and never
-  committed there.
+- The `analysis/` directory was **not** part of the import — it was local scratch, gitignored in
+  the source tree and never committed there. It was added to this archive afterwards in its own
+  commit (`0cf01a0`); the 40 MB `baselines.parquet` it writes is still not committed.
 - The model's own pretraining is not controlled and cannot be.
 
 ## Archive copy
@@ -172,6 +172,9 @@ HEAD.
 Those commits carry their file paths at the tree root, not under `physics-bounded/`, so `git log
 physics-bounded/` shows only the import. The history is addressable through its tag:
 
+The import landed at `physics-bounded/`; it was moved to
+`studies/physics-bounded/physics-bounded/` when the repository was reorganized into studies.
+
 ```bash
 git log --oneline import/physics-bounded-bev-aug31
 ```
@@ -181,7 +184,7 @@ isolation they are given. Re-sync later with:
 
 ```bash
 git fetch physics-bounded-src main
-git merge -X subtree=physics-bounded physics-bounded-src/main
+git merge -X subtree=studies/physics-bounded/physics-bounded physics-bounded-src/main
 ```
 
 Never add this archive as a remote *inside* the tree — that would give the tree fetchable objects

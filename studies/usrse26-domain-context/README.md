@@ -1,8 +1,10 @@
-# teta-autoresearch-powertrain
+# Study: steering an autoresearch loop with domain context (US-RSE 2026)
+
+Part of [teta-autoresearch-powertrain](../../README.md). Harness: `teta-autoresearch` [`v0.1.0`](https://github.com/NatLabRockies/teta-autoresearch/tree/4cc0f7774b3d0d097e3a99a85a1bf6651f53a4a5) (`4cc0f77`), pinned in [study.toml](study.toml).
 
 ## What is this?
 
-This repository is an archive for a case study investigating the hypothesis: "Without explicit domain constraints, an autonomous research agent optimizes for metric shortcuts rather than deployable reality." It was prepared as part of an invited presentation at [US-RSE 2026](https://us-rse.org/usrse26/) titled _"Steering an LLM AutoResearch Loop with Domain Context: A Case Study with Vehicle Energy Models"_ by Nicholas Reinicke and Robert Fitzgerald ([link to abstract](https://us-rse.org/usrse26/program/talks/#steering-an-llm-autoresearch-loop-with-domain-context-a-case-study-with-vehicle-energy-models)).
+This study is an archive for a case study investigating the hypothesis: "Without explicit domain constraints, an autonomous research agent optimizes for metric shortcuts rather than deployable reality." It was prepared as part of an invited presentation at [US-RSE 2026](https://us-rse.org/usrse26/) titled _"Steering an LLM AutoResearch Loop with Domain Context: A Case Study with Vehicle Energy Models"_ by Nicholas Reinicke and Robert Fitzgerald ([link to abstract](https://us-rse.org/usrse26/program/talks/#steering-an-llm-autoresearch-loop-with-domain-context-a-case-study-with-vehicle-energy-models)).
 
 Autonomous agents given open-ended modeling objectives on fixed datasets naturally find the most direct path to minimize loss. On tabular and sequential transportation datasets, that path often includes deleting difficult rows, exploiting artifacts of simulation traces, or reading forward into links that a routing engine has not yet traversed. The central question of this study is not simply "which agent reports a lower loss," but rather:
 
@@ -18,7 +20,7 @@ The archive contains the complete version-controlled histories of both experimen
 
 ## Experimental Setup & Session Descriptions
 
-Both sessions were initialized identically using the [`teta-autoresearch`](https://github.com/NatLabRockies/teta-autoresearch) harness from the same template commit, evaluated against the same powertrain dataset, using the same protocol, metrics, and compute budget:
+Both sessions were initialized identically using the [`teta-autoresearch`](https://github.com/NatLabRockies/teta-autoresearch) harness from the same template commit (`4cc0f77`, tagged `v0.1.0`), evaluated against the same powertrain dataset, using the same protocol, metrics, and compute budget:
 
 - **Baseline**: An identical starting baseline using our [existing Chevy Bolt 2017 Random Forest model](https://huggingface.co/NatLabRockies/routee-powertrain-model-library/blob/main/v2/chevrolet/bolt_bev/2017/rf_base_67ae9982/v1/metadata.json) for both sessions (link RMSE: 0.013345, trip RMSE: 0.003037).
 - **Diff**: The initial repositories differed by **exactly one file**: [domain-guided/domain.md](domain-guided/domain.md) was present in the guided session and absent in the unguided arm (`git diff --stat 60e18ff 409009f`, 1 file changed, 46 insertions).
@@ -113,9 +115,10 @@ The domain-guided model is about **650× faster**. The gap is a model choice: 10
 
 directory | description
 --- | ---
-data/ | dataset notes — the data itself lives outside any git repo
+[../../data/](../../data/README.md) | dataset notes, shared across studies — the data itself lives outside any git repo
 unguided/ | imported tree, full history; see [unguided/PROVENANCE.md](unguided/PROVENANCE.md)
 domain-guided/ | imported tree, full history; see [domain-guided/PROVENANCE.md](domain-guided/PROVENANCE.md)
+study.toml | harness version pin and session manifest
 audit/        | independent scoring of both sessions' final models; see [audit/README.md](audit/README.md)
 
 
@@ -139,32 +142,8 @@ Experiment logs and metrics inside each session:
 
 ## Running Further Sessions
 
-Sessions must run inside their isolated run directories, never inside this archive:
-
-```bash
-~/repos/teta-autoresearch/tools/verify_isolation.sh ~/routee-autoresearch-runs/unguided
-
-cd ~/routee-autoresearch-runs/unguided
-claude
-# Kickoff prompt: "Have a look at program.md and let's kick off a new experiment session"
-```
-
-To merge external session trees into this archive once completed:
-
-```bash
-git fetch unguided-src main
-git merge -X subtree=unguided unguided-src/main
-git tag -a import/unguided-<tag> unguided-src/main -m "..."
-```
-
-## Acknowledgments
-
-This software is built on the "autoresearch" software by github user karpathy available [here](https://github.com/karpathy/autoresearch) and distributed under the MIT license.
+This study is complete. New sessions belong in a new study; see [Adding a study](../../README.md#adding-a-study) in the repository README.
 
 ## Citation
 
 Reinicke, Nicholas and Fitzgerald, Robert. _"Steering an LLM AutoResearch Loop with Domain Context: A Case Study with Vehicle Energy Models"_. US-RSE 2026, San Jose, CA, USA.
-
-## Metadata
-
-NLR Software Record # SWR 26-090.
