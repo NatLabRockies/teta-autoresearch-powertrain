@@ -2,8 +2,9 @@
 
 For each study:
   - every session directory exists and its TEMPLATE_COMMIT matches the
-    harness commit in study.toml (prefix match; new_tree.sh has written both
-    full and short hashes);
+    harness commit in study.toml (prefix match, in case of a short hash);
+  - where a session has a TEMPLATE_VERSION (newer trees), it equals the
+    harness version in study.toml;
   - every session's import tag exists in this repository;
   - the study is listed in the root README.
 
@@ -69,6 +70,14 @@ def check_study(manifest: Path, readme: str, harness: Path | None) -> list[str]:
                 errors.append(
                     f"{s['dir']}/TEMPLATE_COMMIT is {got}, study.toml says {want}"
                 )
+        # Trees made by teta-autoresearch after v0.2.0 also record the release tag.
+        tv = d / "TEMPLATE_VERSION"
+        want_v = s.get("harness_version", version)
+        if tv.is_file() and tv.read_text().strip() != want_v:
+            errors.append(
+                f"{s['dir']}/TEMPLATE_VERSION is {tv.read_text().strip()}, "
+                f"study.toml says {want_v}"
+            )
         tag = s.get("import_tag")
         if tag and git(ROOT, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}") is None:
             errors.append(f"import tag {tag} not found (git fetch --tags?)")

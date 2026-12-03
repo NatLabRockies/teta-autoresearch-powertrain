@@ -39,8 +39,10 @@ studies/<study>/
   `import/<session-dir>-<session-tag>`. Its commits carry paths at the tree root, so read its
   history through the tag (`git log --oneline import/unguided-bev-aug25`), not with `git log <dir>`.
 - **Version pin.** `teta-autoresearch` writes its own commit into each new tree's
-  `TEMPLATE_COMMIT`. A study's `study.toml` records the harness release tag and full commit, and
-  `tools/check_studies.py` checks that they agree with every session's `TEMPLATE_COMMIT`.
+  `TEMPLATE_COMMIT`, and in trees made after `v0.2.0` its release tag into `TEMPLATE_VERSION`. Releases
+  are `vX.Y.Z` tags in teta-autoresearch. A study's `study.toml` records the release tag and full
+  commit, and `tools/check_studies.py` checks them against every session's `TEMPLATE_COMMIT` and
+  `TEMPLATE_VERSION`.
   Sessions in one study should share a harness version. If one must differ, give it a
   `harness_commit` in its `[[sessions]]` entry and say why in the study README.
 - **Provenance per session.** Each imported tree gets a `PROVENANCE.md`. It records the scaffold
@@ -51,7 +53,7 @@ studies/<study>/
 ## Adding a study
 
 1. Tag the harness version you will use, if it is not tagged yet. Then scaffold each session from
-   it:
+   that tag (`new_tree.sh` warns if HEAD is not a tagged release and refuses a dirty template):
    ```bash
    git -C ~/repos/teta-autoresearch switch --detach v0.2.0
    ~/repos/teta-autoresearch/tools/new_tree.sh ~/routee-autoresearch-runs/<session-dir> --data ~/data/routee-bev
