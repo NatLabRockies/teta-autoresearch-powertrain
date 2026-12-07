@@ -1,0 +1,68 @@
+{
+  "n_links": 320792,
+  "n_journeys": 3063,
+  "share_regen_links": 0.25096324097857803,
+  "rf": {
+    "link_rmse_gge_per_mi": 0.013244233782388993,
+    "regen_link_rmse_gge_per_mi": 0.01898928112427854,
+    "regen_link_bias_gge_per_mi": 0.01419568497522958,
+    "trip_rmse_gge": 0.0038543898102728204,
+    "trip_median_abs_pct": 6.433407058436474
+  },
+  "dg": {
+    "link_rmse_gge_per_mi": 0.0065784674756513084,
+    "regen_link_rmse_gge_per_mi": 0.008084109918729253,
+    "regen_link_bias_gge_per_mi": 0.003198700785168247,
+    "trip_rmse_gge": 0.003936650676357587,
+    "trip_median_abs_pct": 7.3822599843710925
+  },
+  "dgc": {
+    "link_rmse_gge_per_mi": 0.006587042707850767,
+    "regen_link_rmse_gge_per_mi": 0.008098769062766393,
+    "regen_link_bias_gge_per_mi": 0.0032151677707495294,
+    "trip_rmse_gge": 0.003950858233997751,
+    "trip_median_abs_pct": 7.47292358501522
+  },
+  "pb": {
+    "link_rmse_gge_per_mi": 0.007125640915264814,
+    "regen_link_rmse_gge_per_mi": 0.009401176740646479,
+    "regen_link_bias_gge_per_mi": 0.00427253393534959,
+    "trip_rmse_gge": 0.004583940335195689,
+    "trip_median_abs_pct": 11.84454756155492
+  },
+  "pbs": {
+    "link_rmse_gge_per_mi": 0.007608407290148955,
+    "regen_link_rmse_gge_per_mi": 0.010034519747605183,
+    "regen_link_bias_gge_per_mi": 0.004749514485873547,
+    "trip_rmse_gge": 0.004738633585314533,
+    "trip_median_abs_pct": 12.142166837921321
+  },
+  "pbw": {
+    "link_rmse_gge_per_mi": 0.007594478837510212,
+    "regen_link_rmse_gge_per_mi": 0.01002281267016057,
+    "regen_link_bias_gge_per_mi": 0.004758542615808313,
+    "trip_rmse_gge": 0.0047160564918606275,
+    "trip_median_abs_pct": 12.164587296155622
+  },
+  "pbe": {
+    "link_rmse_gge_per_mi": 0.007548047459107664,
+    "regen_link_rmse_gge_per_mi": 0.009821433998475758,
+    "regen_link_bias_gge_per_mi": 0.004613389649809244,
+    "trip_rmse_gge": 0.004661453464454258,
+    "trip_median_abs_pct": 11.743418503024515
+  },
+  "pbr": {
+    "link_rmse_gge_per_mi": 0.007295846572647863,
+    "regen_link_rmse_gge_per_mi": 0.009010303728023049,
+    "regen_link_bias_gge_per_mi": 0.00378884274099654,
+    "trip_rmse_gge": 0.004288285503164413,
+    "trip_median_abs_pct": 8.029398259250135
+  },
+  "pbl": {
+    "link_rmse_gge_per_mi": 0.007300196147563294,
+    "regen_link_rmse_gge_per_mi": 0.009004378581160632,
+    "regen_link_bias_gge_per_mi": 0.0037502928154001356,
+    "trip_rmse_gge": 0.004133995841397275,
+    "trip_median_abs_pct": 7.820789333633934
+  }
+}

@@ -30,6 +30,8 @@ directory | description
 --- | ---
 [physics-bounded/](physics-bounded/PROVENANCE.md) | imported session tree, full history; start with its `PROVENANCE.md`
 [physics-bounded/analysis/](physics-bounded/analysis/) | post-hoc analysis: RF/CNN baselines, physics fit, hill diagnostics (added after the session in `65e3069`). Trained baseline models and figures are not committed; see below
+[compass/](compass/README.md) | RF vs MLP vs physics-bounded MLP under Compass rules (one link of lookback): trips, physics checks, speed, literature
+[img/](img/) | figures shown by `compass/README.md`
 study.toml | harness version pin and session manifest
 
 ```bash

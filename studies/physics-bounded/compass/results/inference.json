@@ -1,0 +1,58 @@
+{
+  "runtime": "onnxruntime 1.31.1, one CPU thread",
+  "note": "model evaluation only; building the input features is excluded",
+  "rf": {
+    "onnx_bytes": 1297128,
+    "parameters": null,
+    "us_per_link_batch_1": 15.706108883023262,
+    "us_per_link_batch_512": 1.2372401033644564
+  },
+  "dg": {
+    "onnx_bytes": 148675,
+    "parameters": 36354,
+    "us_per_link_batch_1": 43.3688685297966,
+    "us_per_link_batch_512": 1.0459885379532352
+  },
+  "dgc": {
+    "onnx_bytes": 155854,
+    "parameters": 36354,
+    "us_per_link_batch_1": 112.92700469493866,
+    "us_per_link_batch_512": 1.3427820886136033
+  },
+  "pb": {
+    "onnx_bytes": 84991,
+    "parameters": 18567,
+    "us_per_link_batch_1": 123.98992106318472,
+    "us_per_link_batch_512": 1.1111994535895064
+  },
+  "pbs": {
+    "onnx_bytes": 83951,
+    "parameters": 18311,
+    "us_per_link_batch_1": 124.10962022840977,
+    "us_per_link_batch_512": 1.113755497499369
+  },
+  "pbw": {
+    "onnx_bytes": 84077,
+    "parameters": 18311,
+    "us_per_link_batch_1": 127.54849903285503,
+    "us_per_link_batch_512": 1.1314377843518741
+  },
+  "pbe": {
+    "onnx_bytes": 84287,
+    "parameters": 18311,
+    "us_per_link_batch_1": 129.841273650527,
+    "us_per_link_batch_512": 1.1376928523532115
+  },
+  "pbr": {
+    "onnx_bytes": 86893,
+    "parameters": 18569,
+    "us_per_link_batch_1": 147.0688134431839,
+    "us_per_link_batch_512": 1.2449461792130023
+  },
+  "pbl": {
+    "onnx_bytes": 88810,
+    "parameters": 18698,
+    "us_per_link_batch_1": 162.34025731682777,
+    "us_per_link_batch_512": 1.320110859523993
+  }
+}
