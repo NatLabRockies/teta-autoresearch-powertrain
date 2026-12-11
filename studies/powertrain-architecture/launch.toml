@@ -1,0 +1,98 @@
+# Launch manifest for teta-autoresearch's `study` runner: which sessions to
+# create and start, the agent that runs them, and where. (study.toml beside it
+# is this repository's provenance record, checked by tools/check_studies.py.)
+#
+# From a teta-autoresearch checkout at the release in study.toml:
+#
+#   export CONDA_OVERRIDE_CUDA=12.0      # on a node without a CUDA driver
+#   pixi run study create  <this repo>/studies/powertrain-architecture/launch.toml
+#   pixi run study launch  <this repo>/studies/powertrain-architecture/launch.toml
+#   pixi run study status  <this repo>/studies/powertrain-architecture/launch.toml
+#
+# One session per vehicle, each free to find its own model. Comparing what
+# they converge on says which architectural choices carry across vehicles and
+# powertrains.
+
+[study]
+name = "powertrain-architecture"
+# One tree per session, outside this repository; imported here when complete.
+# On Kestrel scratch, not home: each tree holds a ~12 GB pixi environment. The manifest
+# expands ~ but not $USER, so the path is per operator.
+runs_dir = "/scratch/nreinick/routee-autoresearch-runs/powertrain-architecture"
+# processed/<dataset>.parquet per vehicle, written by scripts/prepare_data.py.
+# Outside every git repository (see data/README.md).
+data = "~/data/routee-powertrain"
+# The RouteE problem: contract, metrics, domain.md, starting train.py, tests.
+overlay = "overlay"
+
+[agent]
+runner = "claude-code"
+model = "claude-opus-5-5"
+# On the cluster, a `claude setup-token` token held in this environment
+# variable; export it in the shell that runs `launch` (jobs inherit it).
+auth = "subscription"
+oauth_token_env = "CLAUDE_CODE_OAUTH_TOKEN"
+
+[limits]
+max_experiments = 50
+max_hours = 8
+stall_minutes = 30
+
+[compute]
+backend = "slurm"
+
+[compute.slurm]
+account = "teta"
+partition = "gpu-h100"
+gres = "gpu:1"
+cpus_per_task = 26
+mem = "80G"
+setup = ["module load git-lfs"]
+
+# --- BEV ---
+
+[[sessions]]
+name = "bev-bolt-2017"
+datasets = ["2017_Chevrolet_Bolt"]
+
+[[sessions]]
+name = "bev-model3-2022"
+datasets = ["2022_Tesla_Model_3_RWD"]
+
+# --- PHEV: one session per vehicle, over both operating modes ---
+
+[[sessions]]
+name = "phev-prius-prime-2017"
+datasets = [
+  "2017_Toyota_Prius_Prime_Charge_Depleting",
+  "2017_Toyota_Prius_Prime_Charge_Sustaining",
+]
+brief = "The two datasets are one PHEV's two operating modes. They need not get two separate models: one model may serve both, for example one that predicts fuel and electrical energy as two targets (see domain.md)."
+
+[[sessions]]
+name = "phev-volt-2016"
+datasets = [
+  "2016_Chevrolet_Volt_Charge_Depleting",
+  "2016_Chevrolet_Volt_Charge_Sustaining",
+]
+brief = "The two datasets are one PHEV's two operating modes. They need not get two separate models: one model may serve both, for example one that predicts fuel and electrical energy as two targets (see domain.md)."
+
+# --- HEV ---
+
+[[sessions]]
+name = "hev-prius-2016"
+datasets = ["2016_Toyota_Prius_Two_FWD"]
+
+[[sessions]]
+name = "hev-rav4-2022"
+datasets = ["2022_Toyota_RAV4_Hybrid_LE"]
+
+# --- ICE ---
+
+[[sessions]]
+name = "ice-camry-2016"
+datasets = ["2016_Toyota_Camry_4cyl_2WD"]
+
+[[sessions]]
+name = "ice-rav4-2022"
+datasets = ["2022_Toyota_RAV4_XLE"]

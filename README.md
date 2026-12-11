@@ -15,6 +15,7 @@ traced back to the exact harness that made it as the harness keeps changing.
 | --- | --- | --- | --- | --- |
 | [usrse26-domain-context](studies/usrse26-domain-context/README.md) | Without domain constraints, does the agent optimize metric shortcuts instead of deployable models? (US-RSE 2026 talk) | `unguided`, `domain-guided` | `v0.1.0` (`4cc0f77`) | complete |
 | [bev-physics-study](studies/bev-physics-study/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `bev-aug31` | `v0.2.0` (`c4dcd72`) | complete |
+| [powertrain-architecture](studies/powertrain-architecture/README.md) | Does each vehicle and powertrain need its own model architecture, or do architectures carry across them? | 8 planned, one per vehicle | `v0.4.0` (`3b2459b`) | planned |
 
 ## Layout
 
@@ -25,15 +26,17 @@ tools/check_studies.py    checks every study.toml against its sessions and tags
 studies/<study>/
   README.md               the study's question, setup and findings
   study.toml              harness version + commit, dataset checksum, sessions
+  launch.toml             optional: the harness `study` runner's manifest, to create and start sessions
+  overlay/                optional: files laid over every session's scaffold (contract, metrics, domain.md, ...)
   <session>/              imported session tree, with PROVENANCE.md and TEMPLATE_COMMIT
   ...                     study-level analysis or audit, e.g. audit/, img/
 ```
 
 ## Conventions
 
-- **Sessions never run inside this repository.** Each runs in its own directory (e.g.
-  `~/routee-autoresearch-runs/<session>`) and is imported once complete. The tree stays where it
-  ran. Never add this repository as a remote inside a tree: that exposes every other session's
+- **Sessions never run inside this repository.** Each runs in its own directory on Kestrel
+  scratch (e.g. `/scratch/$USER/routee-autoresearch-runs/<session>`), not in home, since each tree
+  holds a large pixi environment. It is imported once complete. The tree stays where it ran. Never add this repository as a remote inside a tree: that exposes every other session's
   history to it.
 - **History is kept.** A session's commits are merged into this repository and tagged
   `import/<session-dir>-<session-tag>`. Its commits carry paths at the tree root, so read its
@@ -59,12 +62,12 @@ studies/<study>/
    that tag (`new_tree.sh` warns if HEAD is not a tagged release and refuses a dirty template):
    ```bash
    git -C ~/repos/teta-autoresearch switch --detach v0.2.0
-   ~/repos/teta-autoresearch/tools/new_tree.sh ~/routee-autoresearch-runs/<session-dir> --data ~/data/routee-bev
+   ~/repos/teta-autoresearch/tools/new_tree.sh /scratch/$USER/routee-autoresearch-runs/<session-dir> --data ~/data/routee-bev
    ```
 2. Run each session in its own directory, outside this repository.
 3. Import each finished tree under the study folder, keeping its history:
    ```bash
-   git remote add <session-dir>-src ~/routee-autoresearch-runs/<session-dir>
+   git remote add <session-dir>-src /scratch/$USER/routee-autoresearch-runs/<session-dir>
    git fetch <session-dir>-src main
    git merge -s ours --no-commit --allow-unrelated-histories <session-dir>-src/main
    git read-tree --prefix=studies/<study>/<session-dir>/ -u <session-dir>-src/main

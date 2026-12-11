@@ -1,0 +1,226 @@
+# Vehicle constants for the physics checks and physics-structured models.
+# Written by studies/powertrain-architecture/scripts/vehicle_constants.py from the
+# FASTSim 3 vehicle files the training data was simulated from. Do not edit by hand.
+#
+# eta_drive_min / eta_drive_max: worst and best source-to-wheel efficiency over every
+#   energy source in the target (battery: res*em*trans; fuel: fc*trans).
+# eta_regen_max: wheel-to-electrical efficiency on regen (em at zero power * trans); 0 for
+#   a conventional.
+# aux_source_watts: accessory draw at the energy source (battery or fuel).
+# fc_peak_eff_watts / fc_peak_eff: an HEV engine, once on, runs at least here.
+# eta_store_min: HEV only; the least the battery stores per unit of engine output
+#   sent to it (em * res). A climb that diverts charging costs the net target this much.
+# fc_max_marginal_eff, em_max_marginal_eff: the most output FASTSim's engine or motor
+#   curve gains per unit of input added. FASTSim interpolates efficiency linearly in
+#   power, so this can exceed the curve's peak; above 1.0 it creates energy, and FASTSim
+#   itself then fails climb_floor at those loads.
+
+[2017_Chevrolet_Bolt]
+source = "2017 Chevrolet Bolt.yaml"
+powertrain = "BEV"
+mass_kg = 1757.77
+drag_coef = 0.29
+frontal_area_m2 = 2.845
+rr_coef = 0.0073
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 250.0
+eta_regen_max = 0.8232
+em_max_watts = 150000.0
+em_max_marginal_eff = 0.9818
+eta_drive_min = 0.810758
+eta_drive_max = 0.916929
+aux_source_watts = 253.836541
+
+[2022_Tesla_Model_3_RWD]
+source = "2022 Tesla Model 3 RWD.yaml"
+powertrain = "BEV"
+mass_kg = 1752.0
+drag_coef = 0.23
+frontal_area_m2 = 2.22
+rr_coef = 0.007
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.33435
+aux_watts = 250.0
+eta_regen_max = 0.8232
+em_max_watts = 239000.0
+em_max_marginal_eff = 0.9818
+eta_drive_min = 0.810758
+eta_drive_max = 0.916929
+aux_source_watts = 253.836541
+
+[2017_Toyota_Prius_Prime_Charge_Depleting]
+source = "2017 Toyota Prius Prime Charge Depleting.yaml"
+powertrain = "BEV"
+mass_kg = 1780.271975
+drag_coef = 0.27
+frontal_area_m2 = 2.582
+rr_coef = 0.006
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 300.0
+eta_regen_max = 0.619215
+em_max_watts = 53000.0
+em_max_marginal_eff = 1.2123
+eta_drive_min = 0.609856
+eta_drive_max = 0.910637
+aux_source_watts = 304.60385
+
+[2017_Toyota_Prius_Prime_Charge_Sustaining]
+source = "2017 Toyota Prius Prime Charge Sustaining.yaml"
+powertrain = "HEV"
+mass_kg = 1780.271975
+drag_coef = 0.27
+frontal_area_m2 = 2.582
+rr_coef = 0.006
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 300.0
+eta_regen_max = 0.619215
+em_max_watts = 53000.0
+em_max_marginal_eff = 1.2123
+eta_store_min = 0.622302
+fc_max_watts = 71000.0
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.4
+fc_peak_eff_watts = 9940.0
+fc_max_marginal_eff = 1.96
+eta_drive_min = 0.098
+eta_drive_max = 0.910637
+aux_source_watts = 304.60385
+
+[2016_Chevrolet_Volt_Charge_Depleting]
+source = "2016 Chevrolet Volt Charge Depleting.yaml"
+powertrain = "BEV"
+mass_kg = 1893.670442
+drag_coef = 0.3
+frontal_area_m2 = 2.565
+rr_coef = 0.007
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 300.0
+eta_regen_max = 0.8428
+em_max_watts = 111000.0
+em_max_marginal_eff = 0.9818
+eta_drive_min = 0.830062
+eta_drive_max = 0.916929
+aux_source_watts = 304.60385
+
+[2016_Chevrolet_Volt_Charge_Sustaining]
+source = "2016 Chevrolet Volt Charge Sustaining.yaml"
+powertrain = "HEV"
+mass_kg = 1893.670442
+drag_coef = 0.3
+frontal_area_m2 = 2.565
+rr_coef = 0.007
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 300.0
+eta_regen_max = 0.8428
+em_max_watts = 111000.0
+em_max_marginal_eff = 0.9818
+eta_store_min = 0.847002
+fc_max_watts = 75000.0
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.36
+fc_peak_eff_watts = 15000.0
+fc_max_marginal_eff = 0.784
+eta_drive_min = 0.098
+eta_drive_max = 0.916929
+aux_source_watts = 304.60385
+
+[2016_Toyota_Prius_Two_FWD]
+source = "2016 Toyota Prius Two FWD.yaml"
+powertrain = "HEV"
+mass_kg = 1635.0
+drag_coef = 0.306
+frontal_area_m2 = 2.22
+rr_coef = 0.0064
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.3175
+aux_watts = 1050.0
+eta_regen_max = 0.833
+em_max_watts = 53000.0
+em_max_marginal_eff = 0.9718
+eta_store_min = 0.837153
+fc_max_watts = 71000.0
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.38
+fc_peak_eff_watts = 9940.0
+fc_max_marginal_eff = 3.38
+eta_drive_min = 0.0784
+eta_drive_max = 0.907277
+aux_source_watts = 1066.113473
+
+[2022_Toyota_RAV4_Hybrid_LE]
+source = "2022 Toyota RAV4 Hybrid LE.yaml"
+powertrain = "HEV"
+mass_kg = 1814.369
+drag_coef = 0.370178
+frontal_area_m2 = 2.6822
+rr_coef = 0.006828
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.36215
+aux_watts = 500.0
+eta_regen_max = 0.8342
+em_max_watts = 128000.0
+em_max_marginal_eff = 0.9818
+eta_store_min = 0.847002
+fc_max_watts = 131243.1775
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.4
+fc_peak_eff_watts = 18374.04485
+fc_max_marginal_eff = 1.96
+eta_drive_min = 0.097
+eta_drive_max = 0.907572
+aux_source_watts = 507.673083
+
+[2016_Toyota_Camry_4cyl_2WD]
+source = "2016 Toyota Camry 4cyl 2WD.yaml"
+powertrain = "ICE"
+mass_kg = 1893.670721
+drag_coef = 0.3
+frontal_area_m2 = 2.694
+rr_coef = 0.007
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.336
+aux_watts = 700.0
+eta_regen_max = 0.0
+fc_max_watts = 149000.0
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.36
+fc_peak_eff_watts = 29800.0
+fc_max_marginal_eff = 0.784
+eta_drive_min = 0.092
+eta_drive_max = 0.3312
+aux_source_watts = 5892.655367
+
+[2022_Toyota_RAV4_XLE]
+source = "2022 Toyota RAV4 XLE.yaml"
+powertrain = "ICE"
+mass_kg = 1700.971
+drag_coef = 0.32
+frontal_area_m2 = 2.682156
+rr_coef = 0.0101
+wheel_inertia_kg_m2 = 0.815
+num_wheels = 4
+wheel_radius_m = 0.36215
+aux_watts = 1000.0
+eta_regen_max = 0.0
+fc_max_watts = 151377.0
+fc_idle_fuel_watts = 0.0
+fc_peak_eff = 0.36
+fc_peak_eff_watts = 30275.4
+fc_max_marginal_eff = 0.784
+eta_drive_min = 0.097
+eta_drive_max = 0.3492
+aux_source_watts = 7909.884678
