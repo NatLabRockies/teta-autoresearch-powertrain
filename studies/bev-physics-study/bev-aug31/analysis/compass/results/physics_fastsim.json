@@ -1,0 +1,111 @@
+{
+  "vehicle": "FASTSim 2.1.5, 2017 CHEVROLET Bolt, steady speed and grade",
+  "session_checks": {
+    "checks_failed": 2,
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "round_trip_convexity": {
+        "violation_rate": 0.3125,
+        "worst_margin_gge": -0.001682698657052048,
+        "worst_case": {
+          "speed_mph": 50.0,
+          "grade_pct": 2.0,
+          "distance_mi": 5.0
+        }
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.29464285714285715,
+        "worst_margin_gge": -0.0013246811426585563,
+        "worst_case": {
+          "speed_mph": 45.0,
+          "grade_pct": 2.0,
+          "distance_mi": 5.0
+        }
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    }
+  },
+  "revised_checks": {
+    "checks_failed": 0,
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    }
+  }
+}

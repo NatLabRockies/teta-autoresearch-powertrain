@@ -1,0 +1,1715 @@
+{
+  "rf": {
+    "start": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.07036830357142858,
+      "long_link_violation_rate": 0.07087053571428571,
+      "length_invariance": 2.616584422933361e-16,
+      "checks_failed": 5,
+      "session_checks_failed": 5,
+      "implied_eta_drive": 1.1710497288810828,
+      "implied_eta_regen": 0.8631473069546366,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.008928571428571428,
+          "in_training_range": 0.008928571428571428,
+          "beyond_training_range": 0.008928571428571428,
+          "worst_margin_gge": -0.001772000678667937,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.16071428571428573,
+          "in_training_range": 0.16071428571428573,
+          "beyond_training_range": 0.16071428571428573,
+          "worst_margin_gge": -0.017870902397527436,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 8.0,
+            "distance_mi": 5.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.03616071428571429,
+          "in_training_range": 0.03214285714285714,
+          "beyond_training_range": 0.04017857142857143,
+          "worst_margin_gge": -0.00034988286900682194,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 4.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.8482142857142857,
+          "in_training_range": 0.8482142857142857,
+          "beyond_training_range": 0.8482142857142857,
+          "worst_margin_gge": -0.0806374280239118,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.03571428571428571,
+          "in_training_range": 0.03571428571428571,
+          "beyond_training_range": 0.03571428571428571,
+          "worst_margin_gge": -0.00167162881503128,
+          "worst_case": {
+            "speed_mph": 15.0,
+            "grade_pct": 3.0,
+            "distance_mi": 5.0
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.07036830357142858,
+      "long_link_violation_rate": 0.07087053571428571,
+      "length_invariance": 2.9080979032784603e-16,
+      "checks_failed": 5,
+      "session_checks_failed": 5,
+      "implied_eta_drive": 1.1710497288810826,
+      "implied_eta_regen": 0.8631473069546367,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.008928571428571428,
+          "in_training_range": 0.008928571428571428,
+          "beyond_training_range": 0.008928571428571428,
+          "worst_margin_gge": -0.001772000678667944,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.16071428571428573,
+          "in_training_range": 0.16071428571428573,
+          "beyond_training_range": 0.16071428571428573,
+          "worst_margin_gge": -0.01787090239752743,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 8.0,
+            "distance_mi": 5.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.03616071428571429,
+          "in_training_range": 0.03214285714285714,
+          "beyond_training_range": 0.04017857142857143,
+          "worst_margin_gge": -0.00034988286900682194,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 2.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.8482142857142857,
+          "in_training_range": 0.8482142857142857,
+          "beyond_training_range": 0.8482142857142857,
+          "worst_margin_gge": -0.08063742802391183,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.03571428571428571,
+          "in_training_range": 0.03571428571428571,
+          "beyond_training_range": 0.03571428571428571,
+          "worst_margin_gge": -0.00167162881503128,
+          "worst_case": {
+            "speed_mph": 15.0,
+            "grade_pct": 3.0,
+            "distance_mi": 5.0
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "dg": {
+    "start": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.12449776785714285,
+      "long_link_violation_rate": 0.1783482142857143,
+      "length_invariance": 3.1774094014966665,
+      "checks_failed": 6,
+      "session_checks_failed": 6,
+      "implied_eta_drive": 3.3223120344021093,
+      "implied_eta_regen": 0.30376743954955,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.11428571428571428,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.22857142857142856,
+          "worst_margin_gge": -0.01902907434850931,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 3.0
+          }
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.14821428571428572,
+          "in_training_range": 0.15357142857142858,
+          "beyond_training_range": 0.14285714285714285,
+          "worst_margin_gge": -0.004864594467768539,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 3.0,
+            "distance_mi": 3.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.14241071428571428,
+          "in_training_range": 0.015178571428571428,
+          "beyond_training_range": 0.26964285714285713,
+          "worst_margin_gge": -0.026322878312343725,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 10.0,
+            "distance_mi": 3.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.9151785714285714,
+          "in_training_range": 0.85,
+          "beyond_training_range": 0.9803571428571428,
+          "worst_margin_gge": -0.09874611072734961,
+          "worst_case": {
+            "speed_mph": 40.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.048214285714285716,
+          "in_training_range": 0.09642857142857143,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -0.0002331392619214183,
+          "worst_case": {
+            "speed_mph": 25.0,
+            "grade_pct": 4.0,
+            "distance_mi": 0.1
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.16041666666666668,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.32083333333333336,
+          "worst_margin_gge": -0.09950086911739517,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.20853794642857143,
+      "long_link_violation_rate": 0.3849330357142857,
+      "length_invariance": 3.315901640681649,
+      "checks_failed": 7,
+      "session_checks_failed": 7,
+      "implied_eta_drive": 3.4470966304574473,
+      "implied_eta_regen": 0.29244440016616396,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.4,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.8,
+          "worst_margin_gge": -0.13688566163182259,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.34017857142857144,
+          "in_training_range": 0.008928571428571428,
+          "beyond_training_range": 0.6714285714285714,
+          "worst_margin_gge": -0.03291174887042295,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 3.0,
+            "distance_mi": 5.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.4785714285714286,
+          "in_training_range": 0.01607142857142857,
+          "beyond_training_range": 0.9410714285714286,
+          "worst_margin_gge": -0.05932566371935047,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.7116071428571429,
+          "in_training_range": 0.425,
+          "beyond_training_range": 0.9982142857142857,
+          "worst_margin_gge": -0.07857017130152354,
+          "worst_case": {
+            "speed_mph": 30.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.01607142857142857,
+          "in_training_range": 0.03214285714285714,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -5.957157668468136e-05,
+          "worst_case": {
+            "speed_mph": 60.0,
+            "grade_pct": 6.0,
+            "distance_mi": 0.5
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.005654761904761905,
+          "in_training_range": 0.005357142857142857,
+          "beyond_training_range": 0.005952380952380952,
+          "worst_margin_gge": -0.0010731917452208688,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 1.0
+          }
+        },
+        "absolute_floor": {
+          "violation_rate": 0.2982142857142857,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.5964285714285714,
+          "worst_margin_gge": -0.11705113690821736,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        }
+      }
+    }
+  },
+  "dgc": {
+    "start": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.05764508928571429,
+      "long_link_violation_rate": 0.04542410714285714,
+      "length_invariance": 2.0634727323827793,
+      "checks_failed": 4,
+      "session_checks_failed": 5,
+      "implied_eta_drive": 0.9868058776006781,
+      "implied_eta_regen": 0.2979936377540672,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.11160714285714286,
+          "in_training_range": 0.14107142857142857,
+          "beyond_training_range": 0.08214285714285714,
+          "worst_margin_gge": -0.0035705121842611667,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 4.0,
+            "distance_mi": 4.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.065625,
+          "in_training_range": 0.015178571428571428,
+          "beyond_training_range": 0.11607142857142858,
+          "worst_margin_gge": -0.004542727214313639,
+          "worst_case": {
+            "speed_mph": 65.0,
+            "grade_pct": 0.5,
+            "distance_mi": 2.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.63125,
+          "in_training_range": 0.85,
+          "beyond_training_range": 0.4125,
+          "worst_margin_gge": -0.03241292370260625,
+          "worst_case": {
+            "speed_mph": 45.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.048214285714285716,
+          "in_training_range": 0.09642857142857143,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -0.0002331392619214183,
+          "worst_case": {
+            "speed_mph": 25.0,
+            "grade_pct": 4.0,
+            "distance_mi": 0.1
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.03950892857142857,
+      "long_link_violation_rate": 0.04832589285714286,
+      "length_invariance": 1.6020069013246394,
+      "checks_failed": 4,
+      "session_checks_failed": 5,
+      "implied_eta_drive": 1.0005726850939665,
+      "implied_eta_regen": 1.094844800398162,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.175,
+          "in_training_range": 0.005357142857142857,
+          "beyond_training_range": 0.34464285714285714,
+          "worst_margin_gge": -0.00446314023032645,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 4.0,
+            "distance_mi": 5.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.08660714285714285,
+          "in_training_range": 0.015178571428571428,
+          "beyond_training_range": 0.15803571428571428,
+          "worst_margin_gge": -0.01414501185768164,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 0.5,
+            "distance_mi": 3.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.26785714285714285,
+          "in_training_range": 0.4232142857142857,
+          "beyond_training_range": 0.1125,
+          "worst_margin_gge": -0.014505733116401895,
+          "worst_case": {
+            "speed_mph": 5.0,
+            "grade_pct": 4.0,
+            "distance_mi": 2.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.01607142857142857,
+          "in_training_range": 0.03214285714285714,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -5.957157668468136e-05,
+          "worst_case": {
+            "speed_mph": 60.0,
+            "grade_pct": 6.0,
+            "distance_mi": 0.5
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pb": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 2.504946265772476,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9994788703190793,
+      "implied_eta_regen": 0.8785236206634169,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.052511160714285715,
+      "long_link_violation_rate": 0.09051339285714285,
+      "length_invariance": 2.8592837789489383,
+      "checks_failed": 3,
+      "session_checks_failed": 4,
+      "implied_eta_drive": 1.0005508794348827,
+      "implied_eta_regen": 0.9046536822449752,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.24107142857142858,
+          "in_training_range": 0.04375,
+          "beyond_training_range": 0.43839285714285714,
+          "worst_margin_gge": -0.003253436779890468,
+          "worst_case": {
+            "speed_mph": 60.0,
+            "grade_pct": 0.5,
+            "distance_mi": 2.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.34375,
+          "in_training_range": 0.11607142857142858,
+          "beyond_training_range": 0.5714285714285714,
+          "worst_margin_gge": -0.00017435248268573515,
+          "worst_case": {
+            "speed_mph": 30.0,
+            "grade_pct": 4.0,
+            "distance_mi": 0.5
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.014285714285714285,
+          "in_training_range": 0.02857142857142857,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -0.0001231164577944737,
+          "worst_case": {
+            "speed_mph": 45.0,
+            "grade_pct": 8.0,
+            "distance_mi": 0.25
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pbs": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 3.2015286933462725,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9970910462195878,
+      "implied_eta_regen": 0.8694663114438953,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 0.5859730696400584,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9159420238420225,
+      "implied_eta_regen": 0.8617966654485516,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pbw": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 3.5738763190938316,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9953825759293795,
+      "implied_eta_regen": 0.8614700418121819,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 0.8439609368759322,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9017466949221079,
+      "implied_eta_regen": 0.8536354720057981,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pbe": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 3.245061895112423,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9995666772485777,
+      "implied_eta_regen": 0.8672154634794661,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 1.0247265182372713,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9353939632821532,
+      "implied_eta_regen": 0.8610702025522492,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pbr": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 2.8854989285949304,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9994881748347623,
+      "implied_eta_regen": 0.8596618184610388,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 0.9834614341746304,
+      "checks_failed": 0,
+      "session_checks_failed": 0,
+      "implied_eta_drive": 0.9315295718976733,
+      "implied_eta_regen": 0.8497794709147781,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "pbl": {
+    "start": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 2.779314359182821,
+      "checks_failed": 0,
+      "session_checks_failed": 2,
+      "implied_eta_drive": 0.999927397138502,
+      "implied_eta_regen": 0.930476810194519,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 1.0,
+      "physics_violation_rate": 0.0,
+      "long_link_violation_rate": 0.0,
+      "length_invariance": 0.8884687404825418,
+      "checks_failed": 0,
+      "session_checks_failed": 2,
+      "implied_eta_drive": 0.9513887147034182,
+      "implied_eta_regen": 0.9253323761687011,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "climb_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    }
+  },
+  "dg_fixed_vertices": {
+    "start": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.123828125,
+      "long_link_violation_rate": 0.1728794642857143,
+      "length_invariance": 3.2294895151237966,
+      "checks_failed": 6,
+      "session_checks_failed": 6,
+      "implied_eta_drive": 3.0781474943754827,
+      "implied_eta_regen": 0.3293924858034101,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.1,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.2,
+          "worst_margin_gge": -0.017373972572386265,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 3.0
+          }
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.15714285714285714,
+          "in_training_range": 0.1625,
+          "beyond_training_range": 0.15178571428571427,
+          "worst_margin_gge": -0.004128250803210231,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 1.0,
+            "distance_mi": 3.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.13839285714285715,
+          "in_training_range": 0.025,
+          "beyond_training_range": 0.2517857142857143,
+          "worst_margin_gge": -0.02490878093245066,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 10.0,
+            "distance_mi": 3.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.9151785714285714,
+          "in_training_range": 0.8607142857142858,
+          "beyond_training_range": 0.9696428571428571,
+          "worst_margin_gge": -0.09105184492216477,
+          "worst_case": {
+            "speed_mph": 40.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.06160714285714286,
+          "in_training_range": 0.12321428571428572,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -0.00017635508099712188,
+          "worst_case": {
+            "speed_mph": 25.0,
+            "grade_pct": 4.0,
+            "distance_mi": 0.1
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.1568452380952381,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.3136904761904762,
+          "worst_margin_gge": -0.09740107198776413,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "absolute_floor": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        }
+      }
+    },
+    "cruise": {
+      "physics_pass": 0.0,
+      "physics_violation_rate": 0.22181919642857142,
+      "long_link_violation_rate": 0.40479910714285716,
+      "length_invariance": 3.465535414643095,
+      "checks_failed": 8,
+      "session_checks_failed": 8,
+      "implied_eta_drive": 3.485616982124461,
+      "implied_eta_regen": 0.2919730641685039,
+      "checks": {
+        "finite": {
+          "violation_rate": 0.0,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": null,
+          "worst_case": {}
+        },
+        "flat_energy_positive": {
+          "violation_rate": 0.45,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.9,
+          "worst_margin_gge": -0.1440928690135479,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        },
+        "monotone_in_grade": {
+          "violation_rate": 0.0026785714285714286,
+          "in_training_range": 0.005357142857142857,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -2.1760864183306697e-06,
+          "worst_case": {
+            "speed_mph": 55.0,
+            "grade_pct": 0.5,
+            "distance_mi": 0.01
+          }
+        },
+        "hill_round_trip": {
+          "violation_rate": 0.3848214285714286,
+          "in_training_range": 0.026785714285714284,
+          "beyond_training_range": 0.7428571428571429,
+          "worst_margin_gge": -0.03465113847663526,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 3.0,
+            "distance_mi": 5.0
+          }
+        },
+        "energy_grows_with_distance": {
+          "violation_rate": 0.5013392857142858,
+          "in_training_range": 0.04732142857142857,
+          "beyond_training_range": 0.9553571428571429,
+          "worst_margin_gge": -0.06010090408104099,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "climb_floor": {
+          "violation_rate": 0.7116071428571429,
+          "in_training_range": 0.42678571428571427,
+          "beyond_training_range": 0.9964285714285714,
+          "worst_margin_gge": -0.07863658391431937,
+          "worst_case": {
+            "speed_mph": 30.0,
+            "grade_pct": 10.0,
+            "distance_mi": 5.0
+          }
+        },
+        "regen_ceiling": {
+          "violation_rate": 0.025892857142857145,
+          "in_training_range": 0.05178571428571429,
+          "beyond_training_range": 0.0,
+          "worst_margin_gge": -0.0005235131768583931,
+          "worst_case": {
+            "speed_mph": 60.0,
+            "grade_pct": 6.0,
+            "distance_mi": 0.5
+          }
+        },
+        "absolute_ceiling": {
+          "violation_rate": 0.005357142857142857,
+          "in_training_range": 0.005357142857142857,
+          "beyond_training_range": 0.005357142857142857,
+          "worst_margin_gge": -0.0003324214946620156,
+          "worst_case": {
+            "speed_mph": 10.0,
+            "grade_pct": 0.5,
+            "distance_mi": 1.0
+          }
+        },
+        "absolute_floor": {
+          "violation_rate": 0.31845238095238093,
+          "in_training_range": 0.0,
+          "beyond_training_range": 0.6369047619047619,
+          "worst_margin_gge": -0.12425834428994267,
+          "worst_case": {
+            "speed_mph": 70.0,
+            "grade_pct": 0.5,
+            "distance_mi": 5.0
+          }
+        }
+      }
+    },
+    "vertices_per_mile": 71.07820680628272
+  }
+}

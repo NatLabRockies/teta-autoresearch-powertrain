@@ -2,6 +2,11 @@
 
 Accumulated across sessions. Sessions so far: `bev-aug31` (45 experiments, 23 keeps — 20 of them substantive, the others being the exp0 baseline, the exp40 control and the exp45 reformat).
 
+**The study is closed.** Everything below "Best known configuration" is the session's own record.
+What was learned after it, by hand, is in [After the session](#after-the-session-sep--dec-2026),
+and what to carry into a multi-powertrain physics study is in
+[Carry forward](#carry-forward-to-a-multi-powertrain-study).
+
 This tree differs from `../unguided` and `../domain-guided` in two ways, and both change what is
 worth trying:
 
@@ -24,6 +29,119 @@ Commit `2b5c37e` (exp45; the model is exp34's, `52b9c48`, plus a verified-inert 
   `entry_kinetic_gge`, `exit_kinetic_gge`, `sinuosity`, `junction_turn_degrees`,
   `prev_sinuosity`, `next_junction_turn_degrees` — plus `grade_percent` and `miles`, which are
   consumed by the *structure* rather than by the network.
+
+## After the session (Sep – Dec 2026)
+
+Hand analysis, not agent results. Details and numbers:
+[analysis/compass/README.md](analysis/compass/README.md). All on the 2017 Chevy Bolt, scored on
+3,063 held-out *journeys* (seed 42), not the session's row split, so the numbers are not
+comparable with the session's.
+
+### The session's split is optimistic
+
+The harness splits rows, so 80% of every "held-out" trip was in training. On a journey split
+the one-link port below no longer beats the RF on trip totals. The session's own two-link model
+was never re-scored on a journey split, so how much of its −31% `trip_rmse` survives is unknown.
+
+### Under Compass rules (one link of lookback), physics still costs little
+
+The session model reads two links back and two ahead, which RouteE Compass cannot supply. A
+hand port to one link back (variant `pbl`) against a plain MLP and the RF as RouteE deploys it
+(speed and grade, length only scales the rate):
+
+| | RF | MLP | physics-bounded MLP |
+| --- | --- | --- | --- |
+| link RMSE (kWh) | 0.020 | **0.011** | 0.012 |
+| trip RMSE (kWh) | **0.130** | 0.133 | 0.139 |
+| median trip error | **6.4%** | 7.4% | 7.8% |
+| total energy bias | **−0.3%** | +0.6% | +0.6% |
+| physics checks failed (revised set), start / mid-route | 5 / 5 | 6 / 7 | **0 / 0** |
+| hill minus flat, error against FASTSim (28 cases) | 39 Wh | 30 Wh | **13 Wh** |
+| µs per link, batch 1 / 512 (ONNX, 1 thread) | **16** / 1.3 | 45 / 1.1 | 167 / 1.3 |
+
+- **Link accuracy and trip accuracy are different questions.** Both MLPs halve the RF's link
+  error; the RF still has the best trip totals, because its errors cancel along a trip. Its
+  mid-trip error is worse (median worst point 0.13 kWh against 0.08), which matters for anything
+  that reads the charge partway.
+- **The RF breaks physics quietly.** 85% of its climbs cost less than the energy to lift the car
+  (implied efficiency 1.17), but a tree can only return averages of its targets, so it never
+  leaves the envelope. The MLP fails loudly: past the 0.5-mile training maximum it falls below
+  the lift energy and reaches zero by 2 miles.
+- **Clipping the MLP is not enough.** Clamping its output to the same envelope changes 0.3% of
+  predictions, costs no accuracy and removes the extreme values, but it still fails 4 of 9
+  checks: a clamp bounds each prediction alone, not how one link compares with another.
+- **The published registry models are no better.** The five 2017 Bolt models in the
+  routee-powertrain Hugging Face library (2 RFs, 3 CNNs with five links of lookback) score link
+  RMSE 0.018–0.022 kWh, trip RMSE 0.145–0.489 kWh, +2.6% to +11.3% total bias, and fail 3–8
+  checks. Extra features (time, sinuosity, bearing) made every row worse.
+- **Batch-1 cost is in the float64 structural algebra**, probably, not the network (half the
+  MLP's parameters, 3.7× slower). Not profiled.
+
+### What the port taught about the construction
+
+- **A per-link guarantee is not a per-route guarantee.** With one link back, the previous link's
+  grade and length usually *equal* the current link's when cruising, so heads that read them can
+  vary with the link's own grade and length. That broke 3 checks mid-route. The session's sweep
+  never tested it, because it scores single-link trips. Fix: drop `prev_grade_percent` and
+  `prev_miles` (+7% link RMSE), and **always run the checks with an identical previous link as
+  well as with none.**
+- **The shape of a term matters more than its features.** The ported model was +3.6% high in
+  total and +20% below 30 mph. The cause was a regen credit that was a fixed energy per link, so
+  its rate went as 1/length, and a network barred from seeing length could not bend it. Making
+  the credit grow with length toward its cap (the same form as exp31's transient growth) and
+  weighting the loss by length took the bias to +0.6% / +0.8%. Bin residuals by features to find
+  these: here, by entry-minus-exit speed and by length.
+- **The physics has to be the simulator's physics.** `physics.py` holds the drivetrain at one
+  efficiency (its peak, 0.917). FASTSim's motor runs 0.84–0.95, so light cruising is less
+  efficient than climbing. Run as a model through the session's checker, FASTSim itself fails
+  `round_trip_convexity` (31%) and `regen_ceiling` (30%), and prices a gentle hill round trip
+  below flat ground in 11 of 28 cases. Three checks were revised (round trip ≥ 88% of flat;
+  regen ceiling and absolute ceiling at the worst efficiency, 0.811), and FASTSim then passes
+  all nine. The model rebuilt to them (`pbl`) splits the descent saving at the grade where
+  gravity carries the whole road load; its hill error against FASTSim fell from 27 to 13 Wh.
+  **Test any checker on the simulator before trusting it.**
+- **Steady-speed checks miss speed-change defects.** Fed realistic speed changes, `pbl` credits
+  a 45→25 mph slow-down on a 0.1-mile link 73 Wh, more than the 64 Wh that can physically come
+  back, and charges the reverse speed-up 69 Wh, under its 76 Wh minimum. The two terms are sized
+  independently, so a speed-up followed by a slow-down can cost less than zero. Separately, the
+  speed-up charge is a fixed energy per link even at steady speed (it absorbed the stop-and-go of
+  a typical 0.04-mile training link), so long slow links come out low: 0.059 kWh/mi at 20 mph on
+  a 1-mile link against FASTSim's 0.101. Both fixes are the same move: charge at least the
+  kinetic energy gained, credit at most η times the energy shed, and make both zero at steady
+  speed. Add a two-link speed-up/slow-down check.
+- **Grade and length must stay out of the network.** Every guarantee above holds for any weights
+  only because the link's own grade and length enter through the closed-form physics.
+
+### Routing was looked at and set aside
+
+Least-energy routes were tried on a synthetic two-road example, on the Golden, Colorado road
+network and on an I-70 drive. The RF and `pbl` chose routes about equally well; a model's
+link accuracy did not translate into better routes, and the speed-change defect above lets both
+MLPs price loops below zero, which Compass then floors. This is left for a separate routing
+study; the code is archived outside the repository.
+
+## Carry forward to a multi-powertrain study
+
+- **The fixed terms come from the vehicle file**, so they transfer: mass and rotating inertia,
+  drag coefficient × frontal area, rolling resistance, accessory power, and the drivetrain
+  efficiency *range* (not the peak). Only the dials are learned. Read the range from the
+  simulator's efficiency map, not its peak.
+- **Each powertrain needs its own structure and bounds.** The BEV bounds assume energy can come
+  back. A conventional vehicle cannot regenerate (descent saving and braking credit are zero,
+  the floor is idle fuel), and its engine efficiency range is far wider. A hybrid recovers some
+  braking energy into a small battery, so its trip energy depends on the battery's state, which
+  one link cannot see. Expect ICE to be the easy case and HEV the hard one.
+- **Validate the checker on each simulator first**, as above, before using it as a pass/fail gate.
+- **Fix the two speed-change defects before training more vehicles.** They are structural, so
+  every vehicle would inherit them.
+- **Score on a journey split, and report link and trip errors in kWh (or the fuel's own unit)**
+  side by side, with the RF as RouteE deploys it as the baseline.
+- **Worth testing: one model per powertrain class with vehicle constants as inputs.** If the
+  dials depend on driving rather than on the vehicle, a model trained on several vehicles could
+  be re-used for a new mass, trim or payload by changing the fixed terms alone. Untested.
+- **Clean tooling exists**: `analysis/compass/` has the journey split, physics checks with both
+  start and mid-route conventions, the FASTSim truth runner, the registry comparison and the
+  figure code.
 
 ## The result that matters: physics is a model family, not a penalty
 
@@ -261,7 +379,9 @@ principle — see the protocol note below.
   because a synthetic link has no geometry. It is the *safe* way to reach the intra-link physics
   exp10 reached unsafely. Measured three times at rmse −0.24% / trip +0.14%, a real 1.7:1 trade,
   so it needs to be paired with something that moves trip_rmse rather than adopted alone.
-- **The `T−` release cap binds hard on heavily decelerating links.** A link entered at 60 and
+- *(Answered after the session: the Compass port let regen use the full entry kinetic energy on
+  decelerating links and fixed the shape of the regen term; see "After the session".)*
+  **The `T−` release cap binds hard on heavily decelerating links.** A link entered at 60 and
   left at 10 releases `ke(60)`, but the cap is `η·3·ke(v_avg)`; at low average speeds that is far
   less. This is the exam's own `absolute_floor`, so it cannot be exceeded — but it means heavy
   regen links are systematically underpredicted and that is where the remaining `rmse` most

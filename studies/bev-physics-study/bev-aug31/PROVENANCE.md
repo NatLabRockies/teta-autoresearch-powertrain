@@ -175,7 +175,9 @@ Those commits carry their file paths at the tree root, not under `physics-bounde
 physics-bounded/` shows only the import. The history is addressable through its tag:
 
 The import landed at `physics-bounded/`; it was moved to
-`studies/physics-bounded/physics-bounded/` when the repository was reorganized into studies.
+`studies/physics-bounded/physics-bounded/` when the repository was reorganized into studies, and
+renamed to `studies/bev-physics-study/bev-aug31/` when the study closed (Dec 2026). The import tag
+keeps its original name.
 
 ```bash
 git log --oneline import/physics-bounded-bev-aug31
@@ -186,7 +188,7 @@ isolation they are given. Re-sync later with:
 
 ```bash
 git fetch physics-bounded-src main
-git merge -X subtree=studies/physics-bounded/physics-bounded physics-bounded-src/main
+git merge -X subtree=studies/bev-physics-study/bev-aug31 physics-bounded-src/main
 ```
 
 Never add this archive as a remote *inside* the tree — that would give the tree fetchable objects

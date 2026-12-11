@@ -24,10 +24,10 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Images are committed only when a markdown file shows them. Keep those in
-# studies/<study>/img/; anything else regenerates from its script.
+# Images are committed only when a markdown file shows them. Keep those in an
+# img/ folder inside the study; anything else regenerates from its script.
 studies/**/*.png
-!studies/*/img/*.png
+!studies/**/img/*.png
 
 # Trained models are not committed; each study says how to regenerate them.
 studies/**/*.onnx
