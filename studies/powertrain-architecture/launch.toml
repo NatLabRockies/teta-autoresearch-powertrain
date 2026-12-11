@@ -16,7 +16,9 @@
 [study]
 name = "powertrain-architecture"
 # One tree per session, outside this repository; imported here when complete.
-runs_dir = "~/routee-autoresearch-runs/powertrain-architecture"
+# On Kestrel scratch, not home: each tree holds a ~12 GB pixi environment. The manifest
+# expands ~ but not $USER, so the path is per operator.
+runs_dir = "/scratch/nreinick/routee-autoresearch-runs/powertrain-architecture"
 # processed/<dataset>.parquet per vehicle, written by scripts/prepare_data.py.
 # Outside every git repository (see data/README.md).
 data = "~/data/routee-powertrain"
