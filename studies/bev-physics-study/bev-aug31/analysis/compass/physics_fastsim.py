@@ -1,6 +1,6 @@
 """Run FASTSim itself through the physics checks.
 
-    python physics_fastsim.py      # in the FASTSim environment, see route_fastsim.py
+    python physics_fastsim.py      # in the FASTSim environment, see fastsim_truth.py
 
 A check the simulator fails is not a law of the simulator. The "model" here is
 FASTSim's stock 2017 Bolt driven at a steady speed and grade, which is what a
@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 import physics_checks
-import route_fastsim
+import fastsim_truth
 from physics_checks import base
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -36,7 +36,7 @@ def predict(frame: pd.DataFrame) -> np.ndarray:
         if key not in _rate:
             # The second half-mile only: the speed dips briefly where the grade
             # starts, and the rate wanted here is the settled one.
-            kwh = route_fastsim.drive(key[0], [key[1]] * 10, 0.1, tolerance_ms=0.5)
+            kwh = fastsim_truth.drive(key[0], [key[1]] * 10, 0.1, tolerance_ms=0.5)
             _rate[key] = (kwh[-1] - kwh[4]) / 0.5 / base.KWH_PER_GGE
         out[i] = _rate[key]
     return out

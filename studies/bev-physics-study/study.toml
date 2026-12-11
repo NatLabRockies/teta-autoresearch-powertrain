@@ -2,7 +2,7 @@
 # Checked by tools/check_studies.py.
 
 [study]
-name = "physics-bounded"
+name = "bev-physics-study"
 title = "Physics-bounded link energy model"
 question = "Can the agent produce a model that passes physical-law checks, not just a low error?"
 status = "complete" # planned | running | complete
@@ -17,6 +17,6 @@ version = "v0.2.0"
 commit = "c4dcd724fe887bd4f95de973fb388fe549ed03da"
 
 [[sessions]]
-dir = "physics-bounded"
+dir = "bev-aug31"
 session = "bev-aug31"
 import_tag = "import/physics-bounded-bev-aug31"

@@ -14,7 +14,7 @@ traced back to the exact harness that made it as the harness keeps changing.
 | study | question | sessions | teta-autoresearch | status |
 | --- | --- | --- | --- | --- |
 | [usrse26-domain-context](studies/usrse26-domain-context/README.md) | Without domain constraints, does the agent optimize metric shortcuts instead of deployable models? (US-RSE 2026 talk) | `unguided`, `domain-guided` | `v0.1.0` (`4cc0f77`) | complete |
-| [physics-bounded](studies/physics-bounded/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `physics-bounded` | `v0.2.0` (`c4dcd72`) | complete |
+| [bev-physics-study](studies/bev-physics-study/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `bev-aug31` | `v0.2.0` (`c4dcd72`) | complete |
 
 ## Layout
 

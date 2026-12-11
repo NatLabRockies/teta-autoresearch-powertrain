@@ -1,13 +1,14 @@
-"""FASTSim's own numbers, for the truth in route_search.py.
+"""FASTSim's own numbers, the truth the models are compared against.
 
-    python route_fastsim.py      # needs `pip install fastsim==2.1.5`, Python <= 3.12
+    python fastsim_truth.py      # needs `pip install fastsim==2.1.5`, Python <= 3.12
 
 FASTSim 2 has no build for this folder's Python, so this runs in its own
-environment. It writes results/route_fastsim.json:
+environment. It writes results/fastsim_truth.json:
 
 - the steady energy rate of FASTSim's stock 2017 Chevrolet Bolt at each speed
-  and grade, which route_search.py uses to price routes;
-- the 28 hill-against-flat cases of evaluate.py's hill test, driven at 1 Hz.
+  and grade (explain_pb.py draws it);
+- the 28 hill-against-flat cases of evaluate.py's hill test, driven at 1 Hz
+  (the README's hill error, and registry_models.py).
 
 Every drive first cruises a flat lead-in, so it starts at speed.
 """
@@ -111,7 +112,7 @@ def main() -> None:
         out["hill_minus_flat_kwh"][cell] = (
             up_down - drive(speed, [0.0] * 2 * n, link)[-1]
         )
-    with open(HERE / "results" / "route_fastsim.json", "w") as fh:
+    with open(HERE / "results" / "fastsim_truth.json", "w") as fh:
         json.dump(out, fh, indent=2)
         fh.write("\n")
 

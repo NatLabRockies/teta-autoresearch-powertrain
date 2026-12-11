@@ -6,7 +6,7 @@
 - `DomainGuidedMLP`: the US-RSE domain-guided session's final model (e315384):
   two 11 -> 128 -> 128 -> 1 MLPs, averaged, predicting the rate directly.
 - `PhysicsBoundedMLP`: the physics-bounded session's structured model
-  (physics-bounded/train.py at 2b5c37e) with its inputs cut to one link of
+  (bev-aug31/train.py at 2b5c37e) with its inputs cut to one link of
   lookback. The one structural change that forces: the regen term was gated on
   the kinetic energy released between the previous and *next* link; with no
   next link it is gated on the energy released entering this one,
@@ -225,7 +225,7 @@ def _softplus(x: Tensor) -> Tensor:
 
 
 class _PBNet(nn.Module):
-    """physics-bounded/train.py `PhysicsNet`, unchanged except the regen gate.
+    """bev-aug31/train.py `PhysicsNet`, unchanged except the regen gate.
 
     E = d * (A + B*g+ - C*g-) + T, each head squashed into its legal interval.
     The network sees neither the link's own grade nor its own length.
@@ -263,6 +263,15 @@ class _PBNet(nn.Module):
         self.register_buffer("sd", torch.ones(n_features))
 
     def forward(self, x: Tensor, raw: Tensor) -> Tensor:
+        p = self.parts(x, raw)
+        return p["cruise"] + p["climb"] - p["descent"] + p["speed_up"] - p["braking"]
+
+    def parts(self, x: Tensor, raw: Tensor) -> dict[str, Tensor]:
+        """Each term of the energy rate (GGE per mile), and the dials behind them.
+
+        rate = cruise + climb - descent + speed_up - braking. The dials are the
+        network's outputs squashed to (0, 1); everything else is fixed physics.
+        """
         heads = self.head(self.body((x - self.mu) / self.sd)).double().unbind(dim=-1)
         a, b, c, t, u, w, lam = heads[:7]
         speed, grade, miles, prev = raw.double().unbind(dim=-1)
@@ -340,8 +349,25 @@ class _PBNet(nn.Module):
                 - torch.sigmoid(w2)
                 * torch.exp(-miles / (LENGTH_SCALE_MI * _softplus(lam2)))
             )
-        fixed = (transient / ETA) * torch.sigmoid(t) * (1.0 - growth) - regen
-        return rate_flat + climb - saving + fixed / miles
+        dials = {
+            "cruise": torch.sigmoid(a),
+            "climb_loss": torch.sigmoid(b),
+            "descent_gentle": torch.sigmoid(c),
+            "speed_up": torch.sigmoid(t),
+            "braking": torch.sigmoid(u),
+        }
+        if self.load_efficiency:
+            dials["descent_steep"] = torch.sigmoid(heads[-1])
+        return {
+            "floor": floor,
+            "ceiling": ceiling,
+            "cruise": rate_flat,
+            "climb": climb,
+            "descent": saving,
+            "speed_up": (transient / ETA) * torch.sigmoid(t) * (1.0 - growth) / miles,
+            "braking": regen / miles,
+            **{f"dial_{k}": v for k, v in dials.items()},
+        }
 
 
 class PhysicsBoundedMLP:

@@ -35,7 +35,7 @@ import sys
 import numpy as np
 
 sys.path.insert(
-    0, str(pathlib.Path(__file__).resolve().parent.parent / "physics-bounded")
+    0, str(pathlib.Path(__file__).resolve().parents[2])
 )
 import physics as base  # noqa: E402
 

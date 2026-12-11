@@ -1,0 +1,1423 @@
+{
+  "models": {
+    "reg3": "chevrolet/bolt_bev/2017/rf_base_fe510e40/v1",
+    "reg6": "chevrolet/bolt_bev/2017/rf_base_d8b7ef3c/v1",
+    "cnn2": "chevrolet/bolt_bev/2017/cnn_base_67ae9982/v1",
+    "cnn3": "chevrolet/bolt_bev/2017/cnn_base_fe510e40/v1",
+    "cnn6": "chevrolet/bolt_bev/2017/cnn_base_d8b7ef3c/v1"
+  },
+  "names": {
+    "reg3": "Registry RF (speed, grade, distance)",
+    "reg6": "Registry RF (+ time, sinuosity, bearing)",
+    "cnn2": "Registry CNN (speed, distance)",
+    "cnn3": "Registry CNN (speed, grade, distance)",
+    "cnn6": "Registry CNN (+ time, sinuosity, bearing)"
+  },
+  "real_world_adjustment_factor": 1.3958,
+  "accuracy": {
+    "n_links": 320792,
+    "n_journeys": 3063,
+    "share_regen_links": 0.25096324097857803,
+    "reg3": {
+      "link_rmse_gge_per_mi": 0.013259200203498259,
+      "regen_link_rmse_gge_per_mi": 0.019362531185087024,
+      "regen_link_bias_gge_per_mi": 0.0146905187779657,
+      "trip_rmse_gge": 0.004735746969082727,
+      "trip_median_abs_pct": 7.955196635783092,
+      "link_rmse_kwh": 0.019734007572474486,
+      "total_energy_bias_pct": 2.9168063103091724
+    },
+    "reg6": {
+      "link_rmse_gge_per_mi": 0.012925317611216505,
+      "regen_link_rmse_gge_per_mi": 0.019150817972342176,
+      "regen_link_bias_gge_per_mi": 0.014273296787023968,
+      "trip_rmse_gge": 0.00757177257444654,
+      "trip_median_abs_pct": 14.546206719894139,
+      "link_rmse_kwh": 0.019748788945033756,
+      "total_energy_bias_pct": 8.523597234763391
+    },
+    "cnn2": {
+      "link_rmse_gge_per_mi": 0.012697224914822452,
+      "regen_link_rmse_gge_per_mi": 0.01832472824673866,
+      "regen_link_bias_gge_per_mi": 0.0148785619195378,
+      "trip_rmse_gge": 0.006819007893828063,
+      "trip_median_abs_pct": 10.502477407798585,
+      "link_rmse_kwh": 0.021591846394446307,
+      "total_energy_bias_pct": 2.5569441445581154
+    },
+    "cnn3": {
+      "link_rmse_gge_per_mi": 0.011833755103918268,
+      "regen_link_rmse_gge_per_mi": 0.017056423032766214,
+      "regen_link_bias_gge_per_mi": 0.012745525566906085,
+      "trip_rmse_gge": 0.004293411543837298,
+      "trip_median_abs_pct": 7.2138477971454495,
+      "link_rmse_kwh": 0.01823112338354704,
+      "total_energy_bias_pct": 2.704248180534319
+    },
+    "cnn6": {
+      "link_rmse_gge_per_mi": 0.0151959168955442,
+      "regen_link_rmse_gge_per_mi": 0.02328186081494416,
+      "regen_link_bias_gge_per_mi": 0.015194183608662041,
+      "trip_rmse_gge": 0.014498344985918267,
+      "trip_median_abs_pct": 20.712957203505393,
+      "link_rmse_kwh": 0.019898306480676874,
+      "total_energy_bias_pct": 11.265069552399499
+    },
+    "reg6_bearing_change_zero": {
+      "link_rmse_gge_per_mi": 0.013751093267759343,
+      "regen_link_rmse_gge_per_mi": 0.020682575229385988,
+      "regen_link_bias_gge_per_mi": 0.015597270356146074,
+      "trip_rmse_gge": 0.007249739501556847,
+      "trip_median_abs_pct": 19.657562346436826,
+      "link_rmse_kwh": 0.020553601003199442,
+      "total_energy_bias_pct": 9.65589890765106
+    }
+  },
+  "physics": {
+    "reg3": {
+      "start": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.09084821428571428,
+        "long_link_violation_rate": 0.08928571428571429,
+        "length_invariance": 3.777138939353033,
+        "checks_failed": 5,
+        "session_checks_failed": 5,
+        "implied_eta_drive": 1.4564506726924296,
+        "implied_eta_regen": 0.8779066575705051,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.033928571428571426,
+            "in_training_range": 0.05,
+            "beyond_training_range": 0.017857142857142856,
+            "worst_margin_gge": -0.0006328915806835412,
+            "worst_case": {
+              "speed_mph": 50.0,
+              "grade_pct": 4.0,
+              "distance_mi": 0.01
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.22142857142857142,
+            "in_training_range": 0.21964285714285714,
+            "beyond_training_range": 0.22321428571428573,
+            "worst_margin_gge": -0.07964500789993836,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.03705357142857143,
+            "in_training_range": 0.04732142857142857,
+            "beyond_training_range": 0.026785714285714284,
+            "worst_margin_gge": -0.0060003823294007,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.9883928571428572,
+            "in_training_range": 0.9767857142857143,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.10732912413782233,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.1357142857142857,
+            "in_training_range": 0.1375,
+            "beyond_training_range": 0.13392857142857142,
+            "worst_margin_gge": -0.017756753346472264,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "absolute_floor": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          }
+        }
+      },
+      "cruise": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.09084821428571428,
+        "long_link_violation_rate": 0.08928571428571429,
+        "length_invariance": 3.777138939353033,
+        "checks_failed": 5,
+        "session_checks_failed": 5,
+        "implied_eta_drive": 1.4564506726924296,
+        "implied_eta_regen": 0.8779066575705051,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.033928571428571426,
+            "in_training_range": 0.05,
+            "beyond_training_range": 0.017857142857142856,
+            "worst_margin_gge": -0.0006328915806835412,
+            "worst_case": {
+              "speed_mph": 50.0,
+              "grade_pct": 4.0,
+              "distance_mi": 0.01
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.22142857142857142,
+            "in_training_range": 0.21964285714285714,
+            "beyond_training_range": 0.22321428571428573,
+            "worst_margin_gge": -0.07964500789993836,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.03705357142857143,
+            "in_training_range": 0.04732142857142857,
+            "beyond_training_range": 0.026785714285714284,
+            "worst_margin_gge": -0.0060003823294007,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.9883928571428572,
+            "in_training_range": 0.9767857142857143,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.10732912413782233,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.1357142857142857,
+            "in_training_range": 0.1375,
+            "beyond_training_range": 0.13392857142857142,
+            "worst_margin_gge": -0.017756753346472264,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "absolute_floor": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          }
+        }
+      }
+    },
+    "reg6": {
+      "start": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.10770089285714286,
+        "long_link_violation_rate": 0.11439732142857142,
+        "length_invariance": 4.87996391828973,
+        "checks_failed": 8,
+        "session_checks_failed": 8,
+        "implied_eta_drive": 1.2471680913392131,
+        "implied_eta_regen": 1.259684483731338,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.014285714285714285,
+            "in_training_range": 0.02857142857142857,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": -1.881037250116954e-05,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 0.5,
+              "distance_mi": 0.01
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.06160714285714286,
+            "in_training_range": 0.09642857142857143,
+            "beyond_training_range": 0.026785714285714284,
+            "worst_margin_gge": -0.017829356543741876,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.24732142857142858,
+            "in_training_range": 0.2625,
+            "beyond_training_range": 0.23214285714285715,
+            "worst_margin_gge": -0.11600742952331758,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.024553571428571428,
+            "in_training_range": 0.03571428571428571,
+            "beyond_training_range": 0.013392857142857142,
+            "worst_margin_gge": -0.005685531860456892,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 10.0,
+              "distance_mi": 3.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.8678571428571429,
+            "in_training_range": 0.8696428571428572,
+            "beyond_training_range": 0.8660714285714286,
+            "worst_margin_gge": -0.13216172797727777,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.21071428571428572,
+            "in_training_range": 0.21607142857142858,
+            "beyond_training_range": 0.20535714285714285,
+            "worst_margin_gge": -0.05918944973280388,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.07797619047619048,
+            "in_training_range": 0.02142857142857143,
+            "beyond_training_range": 0.13452380952380952,
+            "worst_margin_gge": -0.02254703967889793,
+            "worst_case": {
+              "speed_mph": 20.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.012797619047619047,
+            "in_training_range": 0.002380952380952381,
+            "beyond_training_range": 0.023214285714285715,
+            "worst_margin_gge": -0.010143547629443115,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          }
+        }
+      },
+      "cruise": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.10770089285714286,
+        "long_link_violation_rate": 0.11439732142857142,
+        "length_invariance": 4.87996391828973,
+        "checks_failed": 8,
+        "session_checks_failed": 8,
+        "implied_eta_drive": 1.2471680913392131,
+        "implied_eta_regen": 1.259684483731338,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.014285714285714285,
+            "in_training_range": 0.02857142857142857,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": -1.881037250116954e-05,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 0.5,
+              "distance_mi": 0.01
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.06160714285714286,
+            "in_training_range": 0.09642857142857143,
+            "beyond_training_range": 0.026785714285714284,
+            "worst_margin_gge": -0.017829356543741876,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.24732142857142858,
+            "in_training_range": 0.2625,
+            "beyond_training_range": 0.23214285714285715,
+            "worst_margin_gge": -0.11600742952331758,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.024553571428571428,
+            "in_training_range": 0.03571428571428571,
+            "beyond_training_range": 0.013392857142857142,
+            "worst_margin_gge": -0.005685531860456892,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 10.0,
+              "distance_mi": 3.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.8678571428571429,
+            "in_training_range": 0.8696428571428572,
+            "beyond_training_range": 0.8660714285714286,
+            "worst_margin_gge": -0.13216172797727777,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.21071428571428572,
+            "in_training_range": 0.21607142857142858,
+            "beyond_training_range": 0.20535714285714285,
+            "worst_margin_gge": -0.05918944973280388,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.07797619047619048,
+            "in_training_range": 0.02142857142857143,
+            "beyond_training_range": 0.13452380952380952,
+            "worst_margin_gge": -0.02254703967889793,
+            "worst_case": {
+              "speed_mph": 20.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.012797619047619047,
+            "in_training_range": 0.002380952380952381,
+            "beyond_training_range": 0.023214285714285715,
+            "worst_margin_gge": -0.010143547629443115,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 2.0,
+              "distance_mi": 5.0
+            }
+          }
+        }
+      }
+    },
+    "cnn2": {
+      "start": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.14419642857142856,
+        "long_link_violation_rate": 0.19564732142857144,
+        "length_invariance": 1.7576042581516755,
+        "checks_failed": 3,
+        "session_checks_failed": 3,
+        "implied_eta_drive": null,
+        "implied_eta_regen": 0.0,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.1299107142857143,
+            "in_training_range": 0.24196428571428572,
+            "beyond_training_range": 0.017857142857142856,
+            "worst_margin_gge": -0.004637131245509398,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 10.0,
+              "distance_mi": 1.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 1.0,
+            "in_training_range": 1.0,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.1143323714335359,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.34910714285714284,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.6982142857142857,
+            "worst_margin_gge": -0.10392722523298545,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          }
+        }
+      },
+      "cruise": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.14430803571428572,
+        "long_link_violation_rate": 0.2015625,
+        "length_invariance": 1.616354105487478,
+        "checks_failed": 3,
+        "session_checks_failed": 3,
+        "implied_eta_drive": null,
+        "implied_eta_regen": 0.0,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.10401785714285715,
+            "in_training_range": 0.19642857142857142,
+            "beyond_training_range": 0.011607142857142858,
+            "worst_margin_gge": -0.0038495584484642418,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 10.0,
+              "distance_mi": 1.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 1.0,
+            "in_training_range": 1.0,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.1143323714335359,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.3669642857142857,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.7339285714285714,
+            "worst_margin_gge": -0.10392722523298545,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          }
+        }
+      }
+    },
+    "cnn3": {
+      "start": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.13599330357142858,
+        "long_link_violation_rate": 0.1900669642857143,
+        "length_invariance": 2.59065083643817,
+        "checks_failed": 7,
+        "session_checks_failed": 7,
+        "implied_eta_drive": 0.4983900680094215,
+        "implied_eta_regen": 0.025445206955941314,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.02857142857142857,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.05714285714285714,
+            "worst_margin_gge": -0.015609840964705015,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 2.0
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.12589285714285714,
+            "in_training_range": 0.05892857142857143,
+            "beyond_training_range": 0.19285714285714287,
+            "worst_margin_gge": -0.09837221356334015,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 8.0,
+              "distance_mi": 2.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.12678571428571428,
+            "in_training_range": 0.17857142857142858,
+            "beyond_training_range": 0.075,
+            "worst_margin_gge": -0.05548000488824145,
+            "worst_case": {
+              "speed_mph": 65.0,
+              "grade_pct": 10.0,
+              "distance_mi": 3.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.06383928571428571,
+            "in_training_range": 0.05,
+            "beyond_training_range": 0.07767857142857143,
+            "worst_margin_gge": -0.024949836388679335,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 2.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.5660714285714286,
+            "in_training_range": 0.9232142857142858,
+            "beyond_training_range": 0.20892857142857144,
+            "worst_margin_gge": -0.06556420224135003,
+            "worst_case": {
+              "speed_mph": 65.0,
+              "grade_pct": 10.0,
+              "distance_mi": 3.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.04107142857142857,
+            "in_training_range": 0.039285714285714285,
+            "beyond_training_range": 0.04285714285714286,
+            "worst_margin_gge": -0.011264899298381315,
+            "worst_case": {
+              "speed_mph": 65.0,
+              "grade_pct": 10.0,
+              "distance_mi": 3.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.38660714285714287,
+            "in_training_range": 0.0035714285714285713,
+            "beyond_training_range": 0.7696428571428572,
+            "worst_margin_gge": -0.1740437280885107,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 8.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          }
+        }
+      },
+      "cruise": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.2892857142857143,
+        "long_link_violation_rate": 0.4947544642857143,
+        "length_invariance": 3.728785417821437,
+        "checks_failed": 7,
+        "session_checks_failed": 7,
+        "implied_eta_drive": 1.6445930652941223,
+        "implied_eta_regen": 0.5993328608384454,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.5428571428571428,
+            "in_training_range": 0.08571428571428572,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.8194102731585855,
+            "worst_case": {
+              "speed_mph": 40.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.14821428571428572,
+            "in_training_range": 0.07678571428571429,
+            "beyond_training_range": 0.21964285714285714,
+            "worst_margin_gge": -0.01565158499808269,
+            "worst_case": {
+              "speed_mph": 40.0,
+              "grade_pct": 10.0,
+              "distance_mi": 1.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.5008928571428571,
+            "in_training_range": 0.06428571428571428,
+            "beyond_training_range": 0.9375,
+            "worst_margin_gge": -0.242412219508521,
+            "worst_case": {
+              "speed_mph": 45.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.5705357142857143,
+            "in_training_range": 0.14107142857142857,
+            "beyond_training_range": 1.0,
+            "worst_margin_gge": -0.31160347205379524,
+            "worst_case": {
+              "speed_mph": 40.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.8116071428571429,
+            "in_training_range": 0.6571428571428571,
+            "beyond_training_range": 0.9660714285714286,
+            "worst_margin_gge": -0.11797762878908723,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.014285714285714285,
+            "in_training_range": 0.019642857142857142,
+            "beyond_training_range": 0.008928571428571428,
+            "worst_margin_gge": -0.00433796065396605,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 10.0,
+              "distance_mi": 2.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "absolute_floor": {
+            "violation_rate": 0.48988095238095236,
+            "in_training_range": 0.05178571428571429,
+            "beyond_training_range": 0.9279761904761905,
+            "worst_margin_gge": -0.8129336936570001,
+            "worst_case": {
+              "speed_mph": 40.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          }
+        }
+      }
+    },
+    "cnn6": {
+      "start": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.171484375,
+        "long_link_violation_rate": 0.2353794642857143,
+        "length_invariance": 4.628485356958249,
+        "checks_failed": 8,
+        "session_checks_failed": 8,
+        "implied_eta_drive": 0.8280395273973561,
+        "implied_eta_regen": 0.24525719250586966,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.12142857142857143,
+            "in_training_range": 0.05714285714285714,
+            "beyond_training_range": 0.18571428571428572,
+            "worst_margin_gge": -0.716684267853417,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.09375,
+            "in_training_range": 0.05892857142857143,
+            "beyond_training_range": 0.12857142857142856,
+            "worst_margin_gge": -0.0761825679759951,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.21071428571428572,
+            "in_training_range": 0.20357142857142857,
+            "beyond_training_range": 0.21785714285714286,
+            "worst_margin_gge": -0.16596743190323937,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.2513392857142857,
+            "in_training_range": 0.16875,
+            "beyond_training_range": 0.3339285714285714,
+            "worst_margin_gge": -0.24677741265169387,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 0.5,
+              "distance_mi": 3.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.6535714285714286,
+            "in_training_range": 0.9267857142857143,
+            "beyond_training_range": 0.38035714285714284,
+            "worst_margin_gge": -0.18409477079287956,
+            "worst_case": {
+              "speed_mph": 10.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.08303571428571428,
+            "in_training_range": 0.1375,
+            "beyond_training_range": 0.02857142857142857,
+            "worst_margin_gge": -0.012362653855833738,
+            "worst_case": {
+              "speed_mph": 60.0,
+              "grade_pct": 10.0,
+              "distance_mi": 4.0
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.28601190476190474,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.5720238095238095,
+            "worst_margin_gge": -0.13748435013212681,
+            "worst_case": {
+              "speed_mph": 25.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.07351190476190476,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.14702380952380953,
+            "worst_margin_gge": -0.7068379977693894,
+            "worst_case": {
+              "speed_mph": 70.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          }
+        }
+      },
+      "cruise": {
+        "physics_pass": 0.0,
+        "physics_violation_rate": 0.225,
+        "long_link_violation_rate": 0.3705357142857143,
+        "length_invariance": 5.43927266966317,
+        "checks_failed": 8,
+        "session_checks_failed": 8,
+        "implied_eta_drive": 1.3010051267283635,
+        "implied_eta_regen": 0.4850118040343389,
+        "checks": {
+          "finite": {
+            "violation_rate": 0.0,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": null,
+            "worst_case": {}
+          },
+          "flat_energy_positive": {
+            "violation_rate": 0.36428571428571427,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.7285714285714285,
+            "worst_margin_gge": -0.3934785237298167,
+            "worst_case": {
+              "speed_mph": 35.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          },
+          "monotone_in_grade": {
+            "violation_rate": 0.04285714285714286,
+            "in_training_range": 0.055357142857142855,
+            "beyond_training_range": 0.030357142857142857,
+            "worst_margin_gge": -0.010005201182662557,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "hill_round_trip": {
+            "violation_rate": 0.3196428571428571,
+            "in_training_range": 0.033928571428571426,
+            "beyond_training_range": 0.6053571428571428,
+            "worst_margin_gge": -0.09112169607419562,
+            "worst_case": {
+              "speed_mph": 35.0,
+              "grade_pct": 1.0,
+              "distance_mi": 5.0
+            }
+          },
+          "energy_grows_with_distance": {
+            "violation_rate": 0.4732142857142857,
+            "in_training_range": 0.16071428571428573,
+            "beyond_training_range": 0.7857142857142857,
+            "worst_margin_gge": -0.14951136750564187,
+            "worst_case": {
+              "speed_mph": 35.0,
+              "grade_pct": 6.0,
+              "distance_mi": 5.0
+            }
+          },
+          "climb_floor": {
+            "violation_rate": 0.8321428571428572,
+            "in_training_range": 0.7732142857142857,
+            "beyond_training_range": 0.8910714285714286,
+            "worst_margin_gge": -0.12433757261619846,
+            "worst_case": {
+              "speed_mph": 15.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "regen_ceiling": {
+            "violation_rate": 0.04375,
+            "in_training_range": 0.0875,
+            "beyond_training_range": 0.0,
+            "worst_margin_gge": -0.0003415443425058861,
+            "worst_case": {
+              "speed_mph": 35.0,
+              "grade_pct": 4.0,
+              "distance_mi": 0.05
+            }
+          },
+          "absolute_ceiling": {
+            "violation_rate": 0.06547619047619048,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.13095238095238096,
+            "worst_margin_gge": -0.15309639031221167,
+            "worst_case": {
+              "speed_mph": 5.0,
+              "grade_pct": 10.0,
+              "distance_mi": 5.0
+            }
+          },
+          "absolute_floor": {
+            "violation_rate": 0.28482142857142856,
+            "in_training_range": 0.0,
+            "beyond_training_range": 0.5696428571428571,
+            "worst_margin_gge": -0.3885198925489154,
+            "worst_case": {
+              "speed_mph": 35.0,
+              "grade_pct": 0.5,
+              "distance_mi": 5.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "hill": {
+    "reg3": {
+      "cells": 28,
+      "cells_hill_cheaper": 12,
+      "cells_impossible": 1,
+      "excess_gge": {
+        "20mph_0.5pct": 0.0010561266532637618,
+        "20mph_1pct": 0.0003349568794318407,
+        "20mph_2pct": -0.00043929485432825724,
+        "20mph_3pct": -0.0010643530711642157,
+        "20mph_4pct": -0.00031982556825575423,
+        "20mph_6pct": -0.0055199666971268956,
+        "20mph_8pct": -0.00029382525282726363,
+        "35mph_0.5pct": 0.0010561266532637618,
+        "35mph_1pct": 0.0003349568794318407,
+        "35mph_2pct": 0.0002561839026584134,
+        "35mph_3pct": 0.0011303515148622725,
+        "35mph_4pct": 0.0007974172911941121,
+        "35mph_6pct": 0.0015962588150352681,
+        "35mph_8pct": 0.004140977866571808,
+        "50mph_0.5pct": 0.000433064444482505,
+        "50mph_1pct": -0.0007075327793992954,
+        "50mph_2pct": -0.0008524176098118896,
+        "50mph_3pct": -0.00011083490328548003,
+        "50mph_4pct": -0.0005305021205358751,
+        "50mph_6pct": 0.000961013912093394,
+        "50mph_8pct": 0.002241878375101515,
+        "65mph_0.5pct": -0.0006609677560959065,
+        "65mph_1pct": -0.0005492886379140048,
+        "65mph_2pct": -0.00042456680306341213,
+        "65mph_3pct": 4.272521072750182e-05,
+        "65mph_4pct": 0.00048061774750668765,
+        "65mph_6pct": 0.000610587681790134,
+        "65mph_8pct": 0.003823433237189002
+      },
+      "flat_route_gge": {
+        "20mph_0.5pct": 0.011250187452186108,
+        "20mph_1pct": 0.011250187452186108,
+        "20mph_2pct": 0.011250187452186108,
+        "20mph_3pct": 0.011250187452186108,
+        "20mph_4pct": 0.011250187452186108,
+        "20mph_6pct": 0.011250187452186108,
+        "20mph_8pct": 0.011250187452186108,
+        "35mph_0.5pct": 0.011250187452186108,
+        "35mph_1pct": 0.011250187452186108,
+        "35mph_2pct": 0.011250187452186108,
+        "35mph_3pct": 0.011250187452186108,
+        "35mph_4pct": 0.011250187452186108,
+        "35mph_6pct": 0.011250187452186108,
+        "35mph_8pct": 0.011250187452186108,
+        "50mph_0.5pct": 0.013205209188715993,
+        "50mph_1pct": 0.013205209188715993,
+        "50mph_2pct": 0.013205209188715993,
+        "50mph_3pct": 0.013205209188715993,
+        "50mph_4pct": 0.013205209188715993,
+        "50mph_6pct": 0.013205209188715993,
+        "50mph_8pct": 0.013205209188715993,
+        "65mph_0.5pct": 0.01658502070769358,
+        "65mph_1pct": 0.01658502070769358,
+        "65mph_2pct": 0.01658502070769358,
+        "65mph_3pct": 0.01658502070769358,
+        "65mph_4pct": 0.01658502070769358,
+        "65mph_6pct": 0.01658502070769358,
+        "65mph_8pct": 0.01658502070769358
+      }
+    },
+    "reg6": {
+      "cells": 28,
+      "cells_hill_cheaper": 11,
+      "cells_impossible": 5,
+      "excess_gge": {
+        "20mph_0.5pct": -0.0013423310896763067,
+        "20mph_1pct": -0.0015561074814386122,
+        "20mph_2pct": -0.01654640901336331,
+        "20mph_3pct": -0.0155758291748228,
+        "20mph_4pct": -0.01660935602838986,
+        "20mph_6pct": -0.0114049490552274,
+        "20mph_8pct": -0.011671154541502369,
+        "35mph_0.5pct": 0.001182298808847763,
+        "35mph_1pct": -0.0004880196616628366,
+        "35mph_2pct": 7.541048774379992e-05,
+        "35mph_3pct": 0.0009133074797402531,
+        "35mph_4pct": 0.00022827584064325467,
+        "35mph_6pct": 0.0017781958028187765,
+        "35mph_8pct": 0.0036428033067493863,
+        "50mph_0.5pct": 0.001178546546121026,
+        "50mph_1pct": 0.0001858745201405148,
+        "50mph_2pct": -0.0001197496224581672,
+        "50mph_3pct": 0.0012540335294400906,
+        "50mph_4pct": 0.0008406296085002526,
+        "50mph_6pct": 0.0014445026479772,
+        "50mph_8pct": 0.004217077256663971,
+        "65mph_0.5pct": -0.0005692579625975851,
+        "65mph_1pct": -8.307773210881886e-05,
+        "65mph_2pct": 0.00034653998977706574,
+        "65mph_3pct": 0.000942061359521542,
+        "65mph_4pct": 0.0012354310380864215,
+        "65mph_6pct": 0.00047248884902863567,
+        "65mph_8pct": 0.0037666058681838956
+      },
+      "flat_route_gge": {
+        "20mph_0.5pct": 0.025217483588425273,
+        "20mph_1pct": 0.025217483588425273,
+        "20mph_2pct": 0.025217483588425273,
+        "20mph_3pct": 0.025217483588425273,
+        "20mph_4pct": 0.025217483588425273,
+        "20mph_6pct": 0.025217483588425273,
+        "20mph_8pct": 0.025217483588425273,
+        "35mph_0.5pct": 0.010631277228675183,
+        "35mph_1pct": 0.010631277228675183,
+        "35mph_2pct": 0.010631277228675183,
+        "35mph_3pct": 0.010631277228675183,
+        "35mph_4pct": 0.010631277228675183,
+        "35mph_6pct": 0.010631277228675183,
+        "35mph_8pct": 0.010631277228675183,
+        "50mph_0.5pct": 0.01250162322726377,
+        "50mph_1pct": 0.01250162322726377,
+        "50mph_2pct": 0.01250162322726377,
+        "50mph_3pct": 0.01250162322726377,
+        "50mph_4pct": 0.01250162322726377,
+        "50mph_6pct": 0.01250162322726377,
+        "50mph_8pct": 0.01250162322726377,
+        "65mph_0.5pct": 0.01632107471500023,
+        "65mph_1pct": 0.01632107471500023,
+        "65mph_2pct": 0.01632107471500023,
+        "65mph_3pct": 0.01632107471500023,
+        "65mph_4pct": 0.01632107471500023,
+        "65mph_6pct": 0.01632107471500023,
+        "65mph_8pct": 0.01632107471500023
+      }
+    },
+    "cnn2": {
+      "cells": 28,
+      "cells_hill_cheaper": 0,
+      "cells_impossible": 0,
+      "excess_gge": {
+        "20mph_0.5pct": 0.0,
+        "20mph_1pct": 0.0,
+        "20mph_2pct": 0.0,
+        "20mph_3pct": 0.0,
+        "20mph_4pct": 0.0,
+        "20mph_6pct": 0.0,
+        "20mph_8pct": 0.0,
+        "35mph_0.5pct": 0.0,
+        "35mph_1pct": 0.0,
+        "35mph_2pct": 0.0,
+        "35mph_3pct": 0.0,
+        "35mph_4pct": 0.0,
+        "35mph_6pct": 0.0,
+        "35mph_8pct": 0.0,
+        "50mph_0.5pct": 0.0,
+        "50mph_1pct": 0.0,
+        "50mph_2pct": 0.0,
+        "50mph_3pct": 0.0,
+        "50mph_4pct": 0.0,
+        "50mph_6pct": 0.0,
+        "50mph_8pct": 0.0,
+        "65mph_0.5pct": 0.0,
+        "65mph_1pct": 0.0,
+        "65mph_2pct": 0.0,
+        "65mph_3pct": 0.0,
+        "65mph_4pct": 0.0,
+        "65mph_6pct": 0.0,
+        "65mph_8pct": 0.0
+      },
+      "flat_route_gge": {
+        "20mph_0.5pct": 0.009240519266453976,
+        "20mph_1pct": 0.009240519266453976,
+        "20mph_2pct": 0.009240519266453976,
+        "20mph_3pct": 0.009240519266453976,
+        "20mph_4pct": 0.009240519266453976,
+        "20mph_6pct": 0.009240519266453976,
+        "20mph_8pct": 0.009240519266453976,
+        "35mph_0.5pct": 0.00912794077254898,
+        "35mph_1pct": 0.00912794077254898,
+        "35mph_2pct": 0.00912794077254898,
+        "35mph_3pct": 0.00912794077254898,
+        "35mph_4pct": 0.00912794077254898,
+        "35mph_6pct": 0.00912794077254898,
+        "35mph_8pct": 0.00912794077254898,
+        "50mph_0.5pct": 0.011986396256115741,
+        "50mph_1pct": 0.011986396256115741,
+        "50mph_2pct": 0.011986396256115741,
+        "50mph_3pct": 0.011986396256115741,
+        "50mph_4pct": 0.011986396256115741,
+        "50mph_6pct": 0.011986396256115741,
+        "50mph_8pct": 0.011986396256115741,
+        "65mph_0.5pct": 0.016061518064946025,
+        "65mph_1pct": 0.016061518064946025,
+        "65mph_2pct": 0.016061518064946025,
+        "65mph_3pct": 0.016061518064946025,
+        "65mph_4pct": 0.016061518064946025,
+        "65mph_6pct": 0.016061518064946025,
+        "65mph_8pct": 0.016061518064946025
+      }
+    },
+    "cnn3": {
+      "cells": 28,
+      "cells_hill_cheaper": 4,
+      "cells_impossible": 0,
+      "excess_gge": {
+        "20mph_0.5pct": 0.00019313317643428717,
+        "20mph_1pct": 0.0001265830208356713,
+        "20mph_2pct": 0.00013661889210122083,
+        "20mph_3pct": 0.00033095082163103057,
+        "20mph_4pct": 0.000558969639352239,
+        "20mph_6pct": 0.0010072313890259026,
+        "20mph_8pct": 0.0019800123987990213,
+        "35mph_0.5pct": 7.43572365282559e-05,
+        "35mph_1pct": 6.072024209564236e-06,
+        "35mph_2pct": -0.00013464414279697884,
+        "35mph_3pct": 0.00014127773517405746,
+        "35mph_4pct": 0.00048573180281443785,
+        "35mph_6pct": 0.001580070847927285,
+        "35mph_8pct": 0.002833583367330741,
+        "50mph_0.5pct": -7.596231709602018e-05,
+        "50mph_1pct": -0.00016197009504018145,
+        "50mph_2pct": -8.611273827467854e-05,
+        "50mph_3pct": 0.0001608148819659174,
+        "50mph_4pct": 0.0004849079830533329,
+        "50mph_6pct": 0.0012470996698215383,
+        "50mph_8pct": 0.0026366042542528365,
+        "65mph_0.5pct": 9.497000838599653e-05,
+        "65mph_1pct": 9.425311661615671e-05,
+        "65mph_2pct": 9.282267146719023e-05,
+        "65mph_3pct": 9.554708569976811e-05,
+        "65mph_4pct": 0.00033533374450061756,
+        "65mph_6pct": 0.001696936332949546,
+        "65mph_8pct": 0.0029898401493488533
+      },
+      "flat_route_gge": {
+        "20mph_0.5pct": 0.008080886936682977,
+        "20mph_1pct": 0.008080886936682977,
+        "20mph_2pct": 0.008080886936682977,
+        "20mph_3pct": 0.008080886936682977,
+        "20mph_4pct": 0.008080886936682977,
+        "20mph_6pct": 0.008080886936682977,
+        "20mph_8pct": 0.008080886936682977,
+        "35mph_0.5pct": 0.009540278188198893,
+        "35mph_1pct": 0.009540278188198893,
+        "35mph_2pct": 0.009540278188198893,
+        "35mph_3pct": 0.009540278188198893,
+        "35mph_4pct": 0.009540278188198893,
+        "35mph_6pct": 0.009540278188198893,
+        "35mph_8pct": 0.009540278188198893,
+        "50mph_0.5pct": 0.012058422676887285,
+        "50mph_1pct": 0.012058422676887285,
+        "50mph_2pct": 0.012058422676887285,
+        "50mph_3pct": 0.012058422676887285,
+        "50mph_4pct": 0.012058422676887285,
+        "50mph_6pct": 0.012058422676887285,
+        "50mph_8pct": 0.012058422676887285,
+        "65mph_0.5pct": 0.016074712180949812,
+        "65mph_1pct": 0.016074712180949812,
+        "65mph_2pct": 0.016074712180949812,
+        "65mph_3pct": 0.016074712180949812,
+        "65mph_4pct": 0.016074712180949812,
+        "65mph_6pct": 0.016074712180949812,
+        "65mph_8pct": 0.016074712180949812
+      }
+    },
+    "cnn6": {
+      "cells": 28,
+      "cells_hill_cheaper": 5,
+      "cells_impossible": 0,
+      "excess_gge": {
+        "20mph_0.5pct": 0.00014327011051800537,
+        "20mph_1pct": 0.00038254593750489466,
+        "20mph_2pct": 0.0006032470580555217,
+        "20mph_3pct": 0.0008282167090860257,
+        "20mph_4pct": 0.0010074347213397047,
+        "20mph_6pct": 0.0015147972177680935,
+        "20mph_8pct": 0.0029991981006871338,
+        "35mph_0.5pct": -6.0009850238833956e-05,
+        "35mph_1pct": -2.7469472644590584e-05,
+        "35mph_2pct": 0.00023790669989515179,
+        "35mph_3pct": 0.000812166456122072,
+        "35mph_4pct": 0.0016185392788680437,
+        "35mph_6pct": 0.0033948963137691718,
+        "35mph_8pct": 0.005754756334981154,
+        "50mph_0.5pct": -0.00018379795268310718,
+        "50mph_1pct": -0.0002132748151391483,
+        "50mph_2pct": 0.00012837558188848706,
+        "50mph_3pct": 0.0008234002845754259,
+        "50mph_4pct": 0.0017448632096324548,
+        "50mph_6pct": 0.003345435424445292,
+        "50mph_8pct": 0.004568736303807722,
+        "65mph_0.5pct": -8.546687021453517e-05,
+        "65mph_1pct": 2.9092107399281836e-05,
+        "65mph_2pct": 0.0003777642013057421,
+        "65mph_3pct": 0.0007119238686137085,
+        "65mph_4pct": 0.0009449774990803426,
+        "65mph_6pct": 0.0016835182905197178,
+        "65mph_8pct": 0.0028155419522293973
+      },
+      "flat_route_gge": {
+        "20mph_0.5pct": 0.008733852680783596,
+        "20mph_1pct": 0.008733852680783596,
+        "20mph_2pct": 0.008733852680783596,
+        "20mph_3pct": 0.008733852680783596,
+        "20mph_4pct": 0.008733852680783596,
+        "20mph_6pct": 0.008733852680783596,
+        "20mph_8pct": 0.008733852680783596,
+        "35mph_0.5pct": 0.008230914569042557,
+        "35mph_1pct": 0.008230914569042557,
+        "35mph_2pct": 0.008230914569042557,
+        "35mph_3pct": 0.008230914569042557,
+        "35mph_4pct": 0.008230914569042557,
+        "35mph_6pct": 0.008230914569042557,
+        "35mph_8pct": 0.008230914569042557,
+        "50mph_0.5pct": 0.011231176090877204,
+        "50mph_1pct": 0.011231176090877204,
+        "50mph_2pct": 0.011231176090877204,
+        "50mph_3pct": 0.011231176090877204,
+        "50mph_4pct": 0.011231176090877204,
+        "50mph_6pct": 0.011231176090877204,
+        "50mph_8pct": 0.011231176090877204,
+        "65mph_0.5pct": 0.016168919090701138,
+        "65mph_1pct": 0.016168919090701138,
+        "65mph_2pct": 0.016168919090701138,
+        "65mph_3pct": 0.016168919090701138,
+        "65mph_4pct": 0.016168919090701138,
+        "65mph_6pct": 0.016168919090701138,
+        "65mph_8pct": 0.016168919090701138
+      }
+    }
+  },
+  "hill_error_wh": {
+    "reg3": 68.36869760198412,
+    "reg6": 238.2222380980348,
+    "cnn2": 44.23979554846658,
+    "cnn3": 25.496017310478724,
+    "cnn6": 38.22042124174265,
+    "rf": 38.72263235426682,
+    "dg": 29.504911892903998,
+    "pbl": 12.998135864509665
+  }
+}

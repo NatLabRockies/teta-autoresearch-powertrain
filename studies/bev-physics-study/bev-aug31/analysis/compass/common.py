@@ -22,10 +22,10 @@ import pandas as pd
 import shapely
 
 HERE = pathlib.Path(__file__).resolve().parent
-TREE = HERE.parent / "physics-bounded"
+TREE = HERE.parents[1]  # the session tree: analysis/compass -> bev-aug31
 MODELS_DIR = HERE / "models"
 RESULTS_DIR = HERE / "results"
-IMG_DIR = HERE.parent / "img"
+IMG_DIR = HERE / "img"
 
 # `physics.py` is the session's fixed checker. Imported, never copied, so the
 # checks here are the ones the session was held to.
@@ -154,7 +154,7 @@ def dg_features(df: pd.DataFrame) -> np.ndarray:
 
 # --- physics-bounded features, cut to one link of lookback --------------------
 #
-# The session's model (physics-bounded/train.py) reads two links back and two
+# The session's model (bev-aug31/train.py) reads two links back and two
 # ahead. Compass has one back and none ahead, so every `next_*` and `prev2_*`
 # input is dropped. Definitions of what remains are unchanged.
 

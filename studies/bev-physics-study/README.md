@@ -1,4 +1,4 @@
-# Study: physics-bounded energy model
+# Study: physics-bounded BEV energy model
 
 Part of [teta-autoresearch-powertrain](../../README.md). Harness: `teta-autoresearch`
 [`v0.2.0`](https://github.com/NatLabRockies/teta-autoresearch/tree/c4dcd724fe887bd4f95de973fb388fe549ed03da)
@@ -8,7 +8,7 @@ Part of [teta-autoresearch-powertrain](../../README.md). Harness: `teta-autorese
 
 A single session (`bev-aug31`) asking whether an autoresearch agent can produce a link energy
 model that obeys physical law, not just a low error. Before the session, the operator added
-[`physics.py`](physics-bounded/physics.py), which checks predictions over a synthetic sweep of
+[`physics.py`](bev-aug31/physics.py), which checks predictions over a synthetic sweep of
 speed, grade and length against bounds built from the vehicle's FASTSim constants. The harness
 reports `physics_pass`, and `domain.md` turns any run with `physics_pass: 0.0` into a discard.
 
@@ -24,14 +24,18 @@ trip, and inference cost is not an objective. Do not tabulate it beside those tw
 
 Reported by the tree's own harness. There is no independent audit of this study.
 
+**Status: closed.** What was learned during and after the session is in
+[learnings.md](bev-aug31/learnings.md), including what to carry into the next study: a
+physics-bounded model trained for several powertrains. How these models behave inside a router
+is left for a separate study.
+
 ## Layout
 
 directory | description
 --- | ---
-[physics-bounded/](physics-bounded/PROVENANCE.md) | imported session tree, full history; start with its `PROVENANCE.md`
-[physics-bounded/analysis/](physics-bounded/analysis/) | post-hoc analysis: RF/CNN baselines, physics fit, hill diagnostics (added after the session in `65e3069`). Trained baseline models and figures are not committed; see below
-[compass/](compass/README.md) | RF vs MLP vs physics-bounded MLP under Compass rules (one link of lookback): trips, physics checks, speed, literature
-[img/](img/) | figures shown by `compass/README.md`
+[bev-aug31/](bev-aug31/PROVENANCE.md) | imported session tree, full history; start with its `PROVENANCE.md`
+[bev-aug31/analysis/](bev-aug31/analysis/) | post-hoc analysis: RF/CNN baselines, physics fit, hill diagnostics (added after the session in `65e3069`). Trained baseline models and figures are not committed; see below
+[bev-aug31/analysis/compass/](bev-aug31/analysis/compass/README.md) | the physics-bounded MLP cut down to one link of lookback, against the RF, a plain MLP and the published registry models: accuracy, physics checks tested on FASTSim, known defects, literature
 study.toml | harness version pin and session manifest
 
 ```bash
@@ -51,7 +55,7 @@ The figures use this tree's own environment. All scripts need the dataset (see
 [data/README.md](../../data/README.md)) reachable through the tree's `data` symlink.
 
 ```bash
-A=~/repos/teta-autoresearch-powertrain/studies/physics-bounded/physics-bounded/analysis
+A=~/repos/teta-autoresearch-powertrain/studies/bev-physics-study/bev-aug31/analysis
 
 # 1. retrain the RF and CNN baselines on the harness's seed-42 split -> $A/models/{rf,cnn}
 cd ~/repos/routee-powertrain

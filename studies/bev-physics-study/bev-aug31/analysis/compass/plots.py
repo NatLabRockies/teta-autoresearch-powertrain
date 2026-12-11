@@ -1,4 +1,4 @@
-"""Draw the figures the README shows, into ../img/.
+"""Draw the figures the README shows, into img/.
 
     pixi run python plots.py
 
@@ -11,6 +11,9 @@ Needs the trained models (train.py) and results/ (evaluate.py).
 
 from __future__ import annotations
 
+import sys
+
+import io
 
 import matplotlib
 
@@ -18,6 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from PIL import Image  # noqa: E402
 
 import common as C  # noqa: E402
 import models as M  # noqa: E402
@@ -71,10 +75,24 @@ plt.rcParams.update(
 )
 
 
+#: Figures are stored small: at most this wide, in this many colours. Charts
+#: have few distinct colours, so a palette PNG stays sharp at a fraction of the size.
+MAX_WIDTH_PX = 1600
+COLOURS = 48
+
+
 def _save(fig, name: str) -> None:
     C.IMG_DIR.mkdir(exist_ok=True)
-    fig.savefig(C.IMG_DIR / name)
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png")
     plt.close(fig)
+    image = Image.open(buffer).convert("RGB")
+    if image.width > MAX_WIDTH_PX:
+        height = round(image.height * MAX_WIDTH_PX / image.width)
+        image = image.resize((MAX_WIDTH_PX, height), Image.Resampling.LANCZOS)
+    image.quantize(
+        colors=COLOURS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+    ).save(C.IMG_DIR / name, optimize=True)
     print(f"wrote {C.IMG_DIR / name}")
 
 
@@ -150,7 +168,7 @@ def fig_trips(pred: pd.DataFrame) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 2. Physics, in the terms a router cares about
+# 2. Physics: a climb as the link gets longer
 # ---------------------------------------------------------------------------
 
 SPEED = 35.0
@@ -224,41 +242,22 @@ def fig_physics(trained: dict) -> None:
 # ---------------------------------------------------------------------------
 
 
-def normalized_rmse(pred: pd.DataFrame, key: str) -> tuple[float, float]:
-    """Link and trip RMSE, each over its mean.
-
-    Link: RMSE of the energy rate with every link weighted by its length, over
-    the distance-weighted mean rate (total energy / total miles). A short link
-    then counts for as little as it contributes to a route.
-
-    Trip: RMSE of trip energy over the mean trip energy, as routee-powertrain
-    reports it.
-    """
-    miles = pred["miles"]
-    rate_error = pred[f"pred_{key}"] - pred[C.TARGET]
-    actual = pred[C.TARGET] * miles
-    link = np.sqrt((miles * rate_error**2).sum() / miles.sum()) / (
-        actual.sum() / miles.sum()
-    )
-    trips = pred["journey_id"]
-    trip = (
-        np.sqrt(((rate_error * miles).groupby(trips).sum() ** 2).mean())
-        / actual.groupby(trips).sum().mean()
-    )
-    return float(link), float(trip)
+def rmse(pred: pd.DataFrame, key: str) -> tuple[float, float]:
+    """RMSE of energy in kWh: per link, and per trip."""
+    rate_error = (pred[f"pred_{key}"] - pred[C.TARGET]) * C.KWH_PER_GGE
+    link_error = rate_error * pred["miles"]
+    link = np.sqrt((link_error**2).mean())
+    trip_error = link_error.groupby(pred["journey_id"]).sum()
+    return float(link), float(np.sqrt((trip_error**2).mean()))
 
 
 def fig_scorecard(pred: pd.DataFrame) -> None:
-    norm = {k: normalized_rmse(pred, k) for k in KEYS}
+    scores = {k: rmse(pred, k) for k in KEYS}
     panels = [
-        (
-            "Link error (distance-weighted NRMSE)",
-            [100 * norm[k][0] for k in KEYS],
-            "{:.0f}%",
-        ),
-        ("Trip error (NRMSE)", [100 * norm[k][1] for k in KEYS], "{:.1f}%"),
+        ("Link error (RMSE, kWh)", [scores[k][0] for k in KEYS], "{:.3f}"),
+        ("Trip error (RMSE, kWh)", [scores[k][1] for k in KEYS], "{:.3f}"),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(9, 2.9))
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2))
     y = np.arange(len(KEYS))[::-1]
     for ax, (title, vals, fmt) in zip(axes, panels):
         ax.barh(y, vals, color=[COLOR[k] for k in KEYS], height=0.6)
@@ -266,19 +265,28 @@ def fig_scorecard(pred: pd.DataFrame) -> None:
             ax.text(v, yi, " " + fmt.format(v), va="center", fontsize=9, color=TEXT)
         ax.set_yticks(y, [SHORT[k] for k in KEYS] if ax is axes[0] else [])
         ax.set_title(title, fontsize=10)
+        ax.set_axisbelow(True)
         ax.grid(axis="y", visible=False)
         ax.set_xlim(0, max(vals) * 1.25)
         ax.locator_params(axis="x", nbins=4)
-        ax.xaxis.set_major_formatter("{x:.0f}%")
+    fig.suptitle(
+        "2017 Chevrolet Bolt, held-out trips",
+        x=0.01,
+        ha="left",
+        fontsize=10,
+        color=TEXT_2,
+    )
     fig.tight_layout()
     _save(fig, "compass-scorecard.png")
+    print({SHORT[k]: [round(v, 4) for v in scores[k]] for k in KEYS})
 
 
 def main() -> None:
     pred = pd.read_parquet(C.RESULTS_DIR / "predictions.parquet")
     trained = {cls.key: cls.load() for cls in M.ALL if cls.key in KEYS}
-    fig_trips(pred)
-    fig_physics(trained)
+    if "--scorecard" not in sys.argv:
+        fig_trips(pred)
+        fig_physics(trained)
     fig_scorecard(pred)
 
 

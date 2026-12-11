@@ -1,7 +1,7 @@
 # Three energy models under RouteE Compass rules
 
-Part of the [physics-bounded study](../README.md). An analysis built after the sessions, not a
-session itself.
+Part of the [physics-bounded study](../../../README.md). An analysis built after the session, not a
+session itself. Its conclusions are summarised in the session's [learnings](../../learnings.md).
 
 ## Question
 
@@ -12,9 +12,9 @@ under that rule. "MLP" on its own always means the plain one from the domain-gui
 | model | where it comes from | inputs |
 | --- | --- | --- |
 | **Random forest** | routee-powertrain's default RF trainer (20 trees, depth 10) | speed and grade; length only scales the predicted rate to the link. No lookback. This is how RouteE has deployed its RFs |
-| **MLP** | final model of the [US-RSE domain-guided session](../../usrse26-domain-context/README.md) (`e315384`) | 11 features, current link + 1 back |
+| **MLP** | final model of the [US-RSE domain-guided session](../../../../usrse26-domain-context/README.md) (`e315384`) | 11 features, current link + 1 back |
 | **Clamped MLP** | the MLP above, with its output clipped to the range the physics-bounded MLP can reach | the MLP's 11 features, plus grade, length and entry speed for the limits |
-| **Physics-bounded MLP** | the [physics-bounded session's](../physics-bounded/learnings.md) structured model, cut down to 1 link back (see below) | 6 features + grade, length and entry speed through the formula |
+| **Physics-bounded MLP** | the [physics-bounded session's](../../learnings.md) structured model, cut down to 1 link back (see below) | 6 features + grade, length and entry speed through the formula |
 
 All are trained here on the same training journeys (the clamped MLP reuses the MLP's weights). The question is whether each one
 tracks real trips, and whether it behaves physically when a router asks it about edges it never
@@ -31,7 +31,7 @@ saw in training.
   assumed one drivetrain efficiency, and FASTSim failed two of its nine checks. Three checks are
   revised here ([The physics checks](#the-physics-checks)); FASTSim passes all nine, and the
   counts above are against the revised set. The physics-bounded MLP was then rebuilt to match,
-  which halved its error on hills against FASTSim ([In a route search](#in-a-route-search)).
+  which halved its error on hills against FASTSim ([below](#the-physics-bounded-model-under-compass-rules)).
 - **Where each one fails.** The RF breaks the gravity checks (climbs too cheap), but its values
   stay inside the envelope. The MLP produces extreme values: on long links it goes
   below the potential-energy floor and down to zero, and on flat ground it predicts net energy
@@ -43,7 +43,7 @@ saw in training.
 
 | | Random forest | MLP | Clamped MLP | Physics-bounded MLP |
 | --- | --- | --- | --- | --- |
-| link RMSE (GGE/mi) | 0.0132 | **0.0066** | **0.0066** | 0.0073 |
+| link RMSE (kWh) | 0.020 | **0.011** | **0.011** | 0.012 |
 | link distance-weighted NRMSE (rate RMSE weighted by link length / total energy per mile) | 135% | **70%** | **70%** | 76% |
 | regen-link RMSE (GGE/mi) | 0.0190 | **0.0081** | **0.0081** | 0.0090 |
 | median trip error | **6.4%** | 7.4% | 7.5% | 7.8% |
@@ -60,7 +60,7 @@ Held-out set: 3,063 whole journeys (320,792 links, 25% of them net regen), never
 Numbers come from [results/](results/). Inference is timed in ONNX Runtime on one CPU thread and
 covers the model only, not building its inputs.
 
-![link error and trip error](../img/compass-scorecard.png)
+![link error and trip error](img/compass-scorecard.png)
 
 ### The clamped MLP
 
@@ -80,6 +80,40 @@ live in the same envelope: one by construction, the other by cutting off what fa
   hill errors against FASTSim (29 Wh, against 13 for the physics-bounded MLP).
 - **The clamp is most of the per-call cost.** Batch-1 time goes from 45 to 113 µs, which points
   at the float64 limit algebra, the same algebra the physics-bounded MLP runs.
+
+### The published registry models
+
+The routee-powertrain model library on Hugging Face has five 2017 Bolt models this data can feed,
+trained on FASTSim simulations of the same vehicle file: two random forests with no lookback, and
+three CNNs that look back over five links. Scored on the same held-out journeys, without their
+real-world adjustment factor (×1.3958), since the truth here is FASTSim:
+
+| | link RMSE (kWh) | trip RMSE (kWh) | median trip error | total energy bias | physics checks failed, of 9 | hill minus flat, error against FASTSim |
+| --- | --- | --- | --- | --- | --- | --- |
+| Registry RF (speed, grade, distance) | 0.020 | 0.160 | 8.0% | +2.9% | 5 | 68 Wh |
+| Registry RF (+ time, sinuosity, bearing) | 0.020 | 0.255 | 14.5% | +8.5% | 8 | 238 Wh |
+| Registry CNN (speed, distance) | 0.022 | 0.230 | 10.5% | +2.6% | 3 | 44 Wh |
+| Registry CNN (speed, grade, distance) | 0.018 | 0.145 | 7.2% | +2.7% | 7 | 25 Wh |
+| Registry CNN (+ time, sinuosity, bearing) | 0.020 | 0.489 | 20.7% | +11.3% | 8 | 38 Wh |
+| Random forest (here) | 0.020 | **0.130** | **6.4%** | **−0.3%** | 5 | 39 Wh |
+| MLP (here) | **0.011** | 0.133 | 7.4% | +0.6% | 7 | 30 Wh |
+| Physics-bounded MLP (here) | 0.012 | 0.139 | 7.8% | +0.6% | **0** | **13 Wh** |
+
+- The best registry model is the speed-grade-distance CNN. Its link error is slightly better
+  than the RFs' but well short of the MLPs', and its trip error is 10% worse than the RF here.
+- Every registry model is 2.6–11% high in total. That may mean they were trained on a different
+  FASTSim run of the vehicle; that was not checked.
+- The speed-and-distance CNN fails only 3 checks because it ignores grade: a hill costs the same
+  as flat ground. That is wrong, just not in a way most of the checks look for.
+- The six-feature models are worse on every row. routee-powertrain does not compute sinuosity or
+  bearing change, so they are computed here as in routee-autoresearch. Other definitions tried on
+  the RF (sinuosity 1, bearing change 0) leave it 7–13% high, so the error is not only a
+  definition mismatch.
+- The output guardrail added in routee-powertrain 2.1.0 never clips a held-out link.
+- The registry models may have trained on some of these held-out journeys (their split is their
+  own). That would flatter them, not hurt them.
+
+Numbers are in [results/registry_models.json](results/registry_models.json).
 
 ## Checking the story
 
@@ -117,7 +151,7 @@ overcharged gentle hills until that was corrected.
 
 ### On a real trip
 
-![one held-out trip](../img/compass-trips.png)
+![one held-out trip](img/compass-trips.png)
 
 One held-out trip of 8.9 miles: the cumulative energy, with the elevation profile below.
 
@@ -135,7 +169,7 @@ the RF, 0.08 for the MLP and 0.08 for the physics-bounded MLP.
 
 ### A climb as the link gets longer
 
-![a 4% climb by link length](../img/compass-physics.png)
+![a 4% climb by link length](img/compass-physics.png)
 
 A 4% climb at 35 mph, priced for links from 0.01 to 5 miles. Training links stop at 0.5 mi, and
 a road network has longer edges. The pink region is physically impossible: less energy than it
@@ -149,97 +183,6 @@ takes to lift the car up the grade.
 One related result is not in the figure: on a 0.25 mi link, the MLP charges only 60% of the lift
 energy for gentle climbs, and the RF sits just under 100% across all grades. The full 9-check
 breakdown per model is in [results/physics.json](results/physics.json).
-
-### In a route search
-
-![least-energy choice between a hill road and a valley road](../img/compass-route-search.png)
-
-A small test that prices links the way Compass does: one edge at a time during the search, given
-the edge it arrived from. Two towns are joined by two roads of the same length (6.6 miles),
-driven at the same speed in 0.3-mile links. The hill road climbs over a long 450 ft hill, never
-steeper than 3.6%. The valley road stays within 31 ft of level. The only difference between
-them is the hill.
-
-The truth is FASTSim (stock 2017 Bolt). Its steady energy rate is tabulated by speed and grade
-and used to price both roads.
-
-**At 20 mph the RF and the MLP both take the hill road, which uses 17.5% more energy**
-(0.79 kWh against 0.67). The physics-bounded MLP takes the valley road.
-
-| hill road against valley road | FASTSim | Random forest | MLP | Physics-bounded MLP |
-| --- | --- | --- | --- | --- |
-| 20 mph (the figure) | **+17.5%** | −4.1% | −7.8% | +17.1% |
-| 35 mph | **+5.1%** | +8.6% | −0.3% | +7.0% |
-| 50 mph | **+0.4%** | −2.1% | −6.5% | +3.2% |
-| 65 mph | **−0.8%** | +0.2% | +1.0% | +0.7% |
-
-A model takes the hill road when its number is below zero.
-
-- **The RF and the MLP think the hill is free or better.** At 20 mph they expect the hill road to
-  save 4% and 8%. The MLP also takes it at 35 mph (5.1% worse) and both take it at 50 mph (0.4%
-  worse).
-- **The physics-bounded MLP prices the hill almost exactly** at 20 mph (+17.1% against +17.5%) and
-  takes the valley road at every speed.
-- **At 65 mph the hill road is slightly better** (0.8%), the gentle-hill effect described below.
-  All three models take the valley road there, so all three are 0.8% off.
-- **The hill matters less as speed rises** because road load grows and the climb is a smaller
-  share of the energy.
-
-**The bottom row is each model's own view** of the two roads (solid: hill, dashed: valley). The RF
-and the MLP have the valley road ending above the hill road. None of the three matches
-FASTSim's level on the valley road (0.67 kWh): the RF says 0.96, the MLP 0.88 and the
-physics-bounded MLP 0.43. Steady 20 mph cruising is unlike their stop-and-go training links at
-that speed (see the caveats). The route choice depends on the gap between the two roads, which
-the physics-bounded MLP gets right (+0.08 kWh against FASTSim's +0.12) and the others get
-wrong in sign.
-
-**How robust is the RF's choice?** Not very. Across 18 variants of this hill (350–550 ft, three
-lengths, two link lengths) at 20 mph, the MLP took the hill road in all 18, the RF in 3, and the
-physics-bounded MLP in none. The RF's view of the hill swings between −4% and +16% from one
-variant to the next, where the truth moves smoothly from +12% to +24%. The hill here is one where
-the RF gets it wrong.
-
-**Check on the table.** Driving both roads in FASTSim at 1 Hz agrees with the table within 0.2%.
-
-**Gentle hills can cost less than flat.** The session's physics checks assumed a hill route can never cost less
-than a flat one, and FASTSim disagrees on gentle grades. The routes need the same work at the
-wheels; the saving is in conversion losses. FASTSim's motor is less efficient at light load (0.92
-at the 16 kW a flat 65 mph cruise needs, 0.94 at the 32 kW of a 3% climb), so doing the work on
-the climb and nearly coasting down wastes less. Rerunning FASTSim with a constant motor
-efficiency removes the effect (hill minus flat goes from −10 Wh to 0 on a 3% hill at 65 mph).
-Whether a real Bolt does this is a separate question: FASTSim's motor map is a generic curve,
-not a measured one.
-
-The 28-case hill test (2 miles up and over against 2 miles flat) says the same thing. Driven in
-FASTSim, the hill is cheaper than flat in 12 of the 28 cases, all at 4% grade or less, by up to
-14 Wh.
-
-| hill minus flat, error against FASTSim (RMSE) | Random forest | MLP | Clamped MLP | Physics-bounded MLP |
-| --- | --- | --- | --- | --- |
-| grades up to 3% (16 cases) | 24 Wh | **5 Wh** | **5 Wh** | 10 Wh |
-| grades 4–8% (12 cases) | 52 Wh | 45 Wh | 44 Wh | **16 Wh** |
-| all 28 | 39 Wh | 30 Wh | 29 Wh | **13 Wh** |
-
-The physics-bounded MLP is the closest overall and on steep hills. On gentle hills the plain MLP
-is still closer: the physics-bounded MLP overcharges them by 6 Wh on average and never prices
-one below flat, where FASTSim does in 12 cases. Before its structure was corrected (variant
-`pbr`) its errors were 26, 30 and 27 Wh.
-
-Caveats:
-
-- **The network is synthetic and the hill was picked** so that both the RF and the MLP take it (see
-  the robustness note above). With roads of different lengths the stakes are smaller: in a
-  three-road version over a ridge (6.1 to 7.6 miles), the wrong road cost 7–10% at worst.
-- **Steady cruising is unlike the training data at low speed.** On flat road at 65 mph all three
-  models agree with FASTSim within 2.5%, but at 20 mph the RF is 41% high and at 35 mph the MLP
-  is 30% low, because their low-speed training links are stop-and-go. Real low-speed routes
-  would be stop-and-go too, so this test may overstate the low-speed failures.
-- **The FASTSim setup** is the stock 2017 Bolt from FASTSim 2.1.5; the exact settings behind the
-  training data were not checked against it. Turns cost nothing.
-- A test on a real network in Compass is still to do.
-
-Numbers are in [results/route_search.json](results/route_search.json) and
-[results/route_fastsim.json](results/route_fastsim.json).
 
 ## The physics checks
 
@@ -293,6 +236,50 @@ Limits of this review:
   checks and, by design, fails two of the session's originals.
 
 Numbers are in [results/physics_fastsim.json](results/physics_fastsim.json).
+
+## How the physics-bounded model works
+
+![the physics-bounded MLP explained](img/compass-pb-explained.png)
+
+A physics formula prices each link; the network only sets the dials inside it, each squashed
+between 0 and 1. Every term in the figure is read from the trained model.
+
+- **Left:** five 0.1-mile links split into their terms. A climb adds a large fixed lift term; a
+  descent subtracts a saving. The speed-up is charged a little under its physical minimum, and
+  the slow-down is credited more than physics allows (see [Known defects](#known-defects)).
+- **Middle:** a climb can never cost less than flat road plus lifting the car (shaded), however
+  the dials are set.
+- **Right:** what the network learned. Descents return almost all they can; the cruise dial
+  rises with speed; the speed-up dial only matters below about 25 mph, where stop-and-go
+  driving dominates the training data.
+
+## Known defects
+
+Two defects of `pbl` that the physics checks do not catch, because the sweep only holds speed
+steady. Both showed up when the models were fed posted road speeds instead of driven ones.
+
+- **Speed changes do not conserve energy.** The speed-up charge and the braking credit are sized
+  independently. The braking credit can use all of the entry kinetic energy, not just the part
+  shed, and the speed-up charge shrinks on short links. Slowing from 45 to 25 mph on a 0.1-mile
+  link is credited 73 Wh, where at most 64 Wh can come back; speeding up again is charged 69 Wh,
+  where at least 76 Wh is needed. So a speed-up followed by a slow-down can cost less than zero.
+  The likely fix: charge at least the kinetic energy gained and credit at most η times the
+  energy shed, whatever the link length, and add a two-link check of exactly that.
+- **The speed-up charge is a fixed energy per link, even in steady driving.** It has absorbed
+  the stop-and-go energy of a typical 0.04-mile training link, so per mile it fades as links get
+  longer, and long slow links come out low:
+
+  | flat road, kWh/mi | 0.05-mile link | 1-mile link | FASTSim, steady |
+  | --- | --- | --- | --- |
+  | 20 mph | 0.103 | 0.059 | 0.101 |
+  | 35 mph | 0.141 | 0.118 | 0.138 |
+  | 50 mph | 0.191 | 0.177 | 0.196 |
+
+  Tying the charge to the actual change in speed, as above, would make it zero in steady
+  driving and leave the cruise term to carry the steady energy on its own.
+
+The plain MLP has a worse version of the second problem: beyond the longest training link
+(0.5 miles) it extrapolates freely, and on a flat 1-mile link at 35 mph it predicts about zero.
 
 ## The physics-bounded model under Compass rules
 
@@ -393,9 +380,8 @@ What these show:
 length enter only through the closed-form physics and every coefficient is squashed into an
 interval derived from the vehicle's constants. That makes climb ≥ potential energy, monotone
 grade, hill round trip ≥ flat, and no net energy on flat ground true for any weights. We also
-found no published measurement of an ML energy model misbehaving inside a routing engine. The
-route search here is a small one. Phrase this as "we found no prior example", not
-"novel".
+found no published measurement of an ML energy model misbehaving inside a routing engine.
+Phrase this as "we found no prior example", not "novel".
 
 The [RouteE paper](https://doi.org/10.4271/2020-01-0939) (Holden, Reinicke & Cappellucci 2020,
 SAE 2020-01-0939) describes the RF baseline.
@@ -410,7 +396,7 @@ could not be opened, so it isn't cited above.
   their reported numbers are not comparable to these. A row split also leaves 80% of every
   "held-out" trip in training.
 - **Physics checks.** [`physics_checks.py`](physics_checks.py): the session's
-  [`physics.py`](../physics-bounded/physics.py) with three checks corrected, as described under
+  [`physics.py`](../../physics.py) with three checks corrected, as described under
   [The physics checks](#the-physics-checks). The session's file is not edited.
   `results/physics.json` also records each model's count against the session's original checks.
   The checks are run two ways:
@@ -427,25 +413,32 @@ could not be opened, so it isn't cited above.
 
 ## Reproduce
 
-Needs the dataset (see [data/README.md](../../../data/README.md)) reachable through
-`../physics-bounded/data`, or set `ROUTEE_BEV_DATA`. Training uses the GPU if present: about an
+Needs the dataset (see [data/README.md](../../../../../data/README.md)) reachable through
+`../../data`, or set `ROUTEE_BEV_DATA`. Training uses the GPU if present: about an
 hour and a quarter for all eight models on a P100.
 
 ```bash
-cd studies/physics-bounded/compass
+cd studies/bev-physics-study/bev-aug31/analysis/compass
 pixi run python train.py          # -> models/ (not committed)
 pixi run python evaluate.py       # -> results/*.json, results/predictions.parquet
-pixi run python plots.py          # -> ../img/compass-*.png
+pixi run python plots.py          # -> img/compass-*.png
 ```
 
-The route search and the check of the physics checks need FASTSim 2, which has no build for this folder's Python, so it runs
-in its own environment (Python 3.12 or older):
+The FASTSim truth and the check of the physics checks need FASTSim 2, which has no build for
+this folder's Python, so they run in their own environment (Python 3.12 or older):
 
 ```bash
 pip install fastsim==2.1.5
-python route_fastsim.py           # -> results/route_fastsim.json
+python fastsim_truth.py           # -> results/fastsim_truth.json
 python physics_fastsim.py         # -> results/physics_fastsim.json
-pixi run python route_search.py   # -> results/route_search.json, ../img/compass-route-search.png
+pixi run python explain_pb.py     # -> img/compass-pb-explained.png
+```
+
+The registry comparison runs in routee-powertrain's own environment, from a checkout of it:
+
+```bash
+cd ../../../../../../routee-powertrain
+pixi run python ../teta-autoresearch-powertrain/studies/bev-physics-study/bev-aug31/analysis/compass/registry_models.py
 ```
 
 | file | |
@@ -460,7 +453,8 @@ pixi run python route_search.py   # -> results/route_search.json, ../img/compass
 | `results/physics_fastsim.json` | FASTSim's result on the original and revised checks |
 | `results/hill_route.json` | hill-minus-flat energy for every speed and grade |
 | `results/inference.json` | ONNX size, parameter count, µs per link |
-| `route_search.py` | least-energy choice between a hill road and a valley road, priced edge by edge by each model |
-| `results/route_search.json` | each model's chosen route and its energy by FASTSim, at four speeds |
-| `route_fastsim.py` | FASTSim's energy rate by speed and grade, and the 28 hill cases |
-| `results/route_fastsim.json` | that table, and FASTSim's energy for each hill case |
+| `explain_pb.py` | the explainer figure: each term of the physics-bounded model, read from the network |
+| `registry_models.py` | the published 2017 Bolt models from the routee-powertrain registry, scored here |
+| `results/registry_models.json` | their accuracy, physics checks and hill errors |
+| `fastsim_truth.py` | FASTSim's energy rate by speed and grade, and the 28 hill cases |
+| `results/fastsim_truth.json` | that table, and FASTSim's energy for each hill case |
