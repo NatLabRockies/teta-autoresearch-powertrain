@@ -8,6 +8,9 @@ For each study:
   - every session's import tag exists in this repository;
   - the study is listed in the root README.
 
+A study with status "planned" and no harness commit or sessions yet is
+checked only for its name and its README listing.
+
 With --harness PATH (a teta-autoresearch checkout), also check that each
 study's harness version tag resolves to its harness commit.
 
@@ -47,7 +50,16 @@ def check_study(manifest: Path, readme: str, harness: Path | None) -> list[str]:
     if name != study_dir.name:
         errors.append(f"study.name {name!r} does not match directory {study_dir.name!r}")
 
+    if f"studies/{study_dir.name}" not in readme:
+        errors.append(f"not listed in the root README (expected a link to {rel})")
+
+    # A planned study has no sessions yet, and may not have its harness
+    # release yet either: only its name and README listing can be checked.
+    planned = cfg.get("study", {}).get("status") == "planned"
     h = cfg.get("harness", {})
+    if planned and not h.get("commit") and not cfg.get("sessions"):
+        return errors
+
     commit, version = h.get("commit", ""), h.get("version", "")
     if len(commit) != 40:
         errors.append(f"harness.commit must be a full 40-char hash, got {commit!r}")
@@ -81,9 +93,6 @@ def check_study(manifest: Path, readme: str, harness: Path | None) -> list[str]:
         tag = s.get("import_tag")
         if tag and git(ROOT, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}") is None:
             errors.append(f"import tag {tag} not found (git fetch --tags?)")
-
-    if f"studies/{study_dir.name}" not in readme:
-        errors.append(f"not listed in the root README (expected a link to {rel})")
 
     if harness is not None:
         if not version:

@@ -13,6 +13,20 @@ Used by every study so far. It lives at:
 sha256 420b0d4d5997c2663ef050b326fd535ee9af474970030b814c535120facb738d
 ```
 
+## RouteE powertrain datasets
+
+Used by [powertrain-architecture](../studies/powertrain-architecture/README.md). One file per
+vehicle, or per operating mode for a PHEV, written from the routee-pipeline FASTSim outputs by
+that study's `scripts/prepare_data.py`:
+
+```
+~/data/routee-powertrain/processed/<dataset>.parquet
+```
+
+The columns are those of the Bolt BEV schema below, plus `fuel_rate_gge` and `electric_rate_gge`,
+the two parts of `energy_rate_gge` (GGE per mile, electricity at 33.705 kWh/GGE). Every dataset
+holds the same trips. Checksums are recorded in the study's `study.toml`.
+
 ## Why it lives outside every git repo
 
 Every session tree reaches its dataset through a symlink, so wherever that symlink lands is reachable from

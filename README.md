@@ -15,6 +15,7 @@ traced back to the exact harness that made it as the harness keeps changing.
 | --- | --- | --- | --- | --- |
 | [usrse26-domain-context](studies/usrse26-domain-context/README.md) | Without domain constraints, does the agent optimize metric shortcuts instead of deployable models? (US-RSE 2026 talk) | `unguided`, `domain-guided` | `v0.1.0` (`4cc0f77`) | complete |
 | [bev-physics-study](studies/bev-physics-study/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `bev-aug31` | `v0.2.0` (`c4dcd72`) | complete |
+| [powertrain-architecture](studies/powertrain-architecture/README.md) | Does each vehicle and powertrain need its own model architecture, or do architectures carry across them? | 8 planned, one per vehicle | next release after `v0.4.0` | planned |
 
 ## Layout
 
@@ -25,6 +26,8 @@ tools/check_studies.py    checks every study.toml against its sessions and tags
 studies/<study>/
   README.md               the study's question, setup and findings
   study.toml              harness version + commit, dataset checksum, sessions
+  launch.toml             optional: the harness `study` runner's manifest, to create and start sessions
+  overlay/                optional: files laid over every session's scaffold (contract, metrics, domain.md, ...)
   <session>/              imported session tree, with PROVENANCE.md and TEMPLATE_COMMIT
   ...                     study-level analysis or audit, e.g. audit/, img/
 ```

@@ -1,0 +1,22 @@
+# Study manifest: ties this study to the teta-autoresearch version that produced it.
+# Checked by tools/check_studies.py. (launch.toml beside it is what the
+# harness's `study` runner reads to create and start the sessions.)
+#
+# Planned: the harness release and the sessions are filled in when the
+# sessions are created from that release, and the dataset checksums when
+# scripts/prepare_data.py has written them.
+
+[study]
+name = "powertrain-architecture"
+title = "Model architectures across vehicles and powertrains"
+question = "Does each vehicle and powertrain need its own model architecture, or do architectures carry across vehicles and powertrain types?"
+status = "planned" # planned | running | complete
+
+[study.dataset]
+path = "~/data/routee-powertrain/processed/"
+sha256 = "" # one per dataset once prepared; see README.md
+
+[harness]
+repo = "https://github.com/NatLabRockies/teta-autoresearch"
+version = "" # the release after v0.4.0 that makes the template problem-agnostic
+commit = ""
