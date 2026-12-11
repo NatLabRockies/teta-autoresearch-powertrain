@@ -45,15 +45,26 @@ TARGET = "energy_rate_gge"
 JOURNEY = "journey_id"
 ORDER = "link_start_time"
 
-# What is known about a link at inference time (see domain.md).
-LINK_COLUMNS: tuple[str, ...] = ("speed_mph", "grade_percent", "miles")
+# What is known about a link at inference time (see domain.md). Everything
+# here is something RouteE Compass has when it scores an edge: the edge's
+# average speed, grade, length and geometry (sinuosity: road length over
+# straight-line length, 1 for a straight link).
+LINK_COLUMNS: tuple[str, ...] = ("speed_mph", "grade_percent", "miles", "sinuosity")
 
-# One link of lookback: the same columns for the previous link of the trip,
+# The angle turned entering the link from the previous one, in degrees
+# (0-180). Zero when there is no previous link.
+TURN = "turn_degrees"
+
+# One link of lookback: the link columns for the previous link of the trip,
 # zero when there is none, and a flag saying which case it is.
 PREV_COLUMNS: tuple[str, ...] = tuple(f"prev_{c}" for c in LINK_COLUMNS)
 HAS_PREV = "has_prev"
 
-INPUT_COLUMNS: tuple[str, ...] = (*LINK_COLUMNS, *PREV_COLUMNS, HAS_PREV)
+INPUT_COLUMNS: tuple[str, ...] = (*LINK_COLUMNS, TURN, *PREV_COLUMNS, HAS_PREV)
+
+# Values for a link nothing is known about beyond speed, grade and length: a
+# straight link entered without turning. Synthetic sweeps use them.
+NEUTRAL = {"sinuosity": 1.0, TURN: 0.0}
 
 # ---------------------------------------------------------------------------
 # Data
@@ -103,14 +114,21 @@ def build_inputs(df: pd.DataFrame) -> np.ndarray:
 
     The previous link is found by journey and time, whatever order the rows
     arrive in. A frame without journey columns is treated as unrelated single
-    links, none of which has a previous link; synthetic sweeps use that.
+    links, none of which has a previous link. A missing sinuosity or turn
+    column takes its `NEUTRAL` value; synthetic sweeps use that.
     """
     out = pd.DataFrame(index=df.index)
     for column in LINK_COLUMNS:
-        out[column] = df[column].astype("float32")
+        if column in df.columns:
+            out[column] = df[column].astype("float32")
+        else:
+            out[column] = np.float32(NEUTRAL[column])
 
     if JOURNEY in df.columns and ORDER in df.columns:
-        ordered = df.sort_values([JOURNEY, ORDER], kind="stable")
+        filled = out[list(LINK_COLUMNS)].assign(
+            **{JOURNEY: df[JOURNEY], ORDER: df[ORDER]}
+        )
+        ordered = filled.sort_values([JOURNEY, ORDER], kind="stable")
         previous = ordered.groupby(JOURNEY, sort=False)[list(LINK_COLUMNS)].shift(1)
         has_prev = previous[LINK_COLUMNS[0]].notna()
         previous = previous.fillna(0.0)
@@ -122,6 +140,14 @@ def build_inputs(df: pd.DataFrame) -> np.ndarray:
         for prev_column in PREV_COLUMNS:
             out[prev_column] = np.float32(0.0)
         out[HAS_PREV] = np.float32(0.0)
+
+    turn = (
+        df[TURN].fillna(0.0).astype("float32")
+        if TURN in df.columns
+        else pd.Series(np.float32(NEUTRAL[TURN]), index=df.index)
+    )
+    # A first link has nothing to turn from.
+    out[TURN] = turn * out[HAS_PREV]
 
     return out[list(INPUT_COLUMNS)].to_numpy(dtype=np.float32)
 

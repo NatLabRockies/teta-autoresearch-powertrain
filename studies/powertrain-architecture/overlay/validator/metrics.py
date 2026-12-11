@@ -84,11 +84,16 @@ def evaluate(
 def checks(predict: Predict, dataset_id: str) -> tuple[dict[str, float], str]:
     """Model-level checks beyond held-out accuracy. Returns (metrics, detail).
 
-    None yet. Physical-plausibility checks over a synthetic sweep, built from
-    each vehicle's FASTSim constants, belong here when the study adds them.
+    The physics checks of `validator/physics.py`, over a synthetic sweep of
+    links, with this dataset's vehicle constants from `vehicles.toml`. The
+    metrics are `physics_pass`, `physics_violation_rate`,
+    `long_link_violation_rate` and `length_invariance`; the detail names each
+    failed check and its worst case.
     """
-    del predict, dataset_id
-    return {}, ""
+    from validator import physics
+
+    report = physics.check_physics(predict, physics.load_vehicle(dataset_id))
+    return report.metrics(), report.format()
 
 
 def score_predictions(test_df: pd.DataFrame, predicted: np.ndarray) -> dict[str, float]:

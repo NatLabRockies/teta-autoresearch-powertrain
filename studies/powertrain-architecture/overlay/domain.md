@@ -50,7 +50,20 @@ inference environment has the following features:
 - Geometry: the link geometry as WKB in EPSG:4326.
 
 `contract.py` is the binding version of this list: its `INPUT_COLUMNS` are exactly what a model
-receives at validation, and nothing else can reach it. Geometry is not among them at present.
+receives at validation, and nothing else can reach it. From the geometry it gives two derived
+values: `sinuosity` (road length over straight-line length, 1 for a straight link) and
+`turn_degrees` (the angle turned entering the link from the previous one). With one link of
+lookback the inputs are:
+
+| input                                                                  | meaning                                                             |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `speed_mph`, `grade_percent`, `miles`, `sinuosity`                     | the link itself                                                     |
+| `turn_degrees`                                                         | turn from the previous link into this one; 0 on a trip's first link |
+| `prev_speed_mph`, `prev_grade_percent`, `prev_miles`, `prev_sinuosity` | the previous link; 0 when there is none                             |
+| `has_prev`                                                             | 1 when there is a previous link                                     |
+
+The link's traversal time is not an input: it is length over speed, and in the data it is also a
+count of whole 1 Hz samples (a quarter of links read 0 s), an artifact the router does not have.
 
 Think of applying these models during a shortest-path search where we only have limited
 information. If you consider any kind of link sequencing, we only have the context of links
@@ -81,6 +94,35 @@ equally whatever energy it uses; the unit-bearing means are not, so do not judge
 In addition, no single dataset's `link_nrmse` or `trip_nrmse` may rise by more than 2% of its
 value at the current best (see the `by_dataset:` line): a recipe that helps on average by
 sacrificing one dataset is a discard.
+
+## Physical plausibility
+
+Every result also reports `physics_pass`, from `validator/physics.py`: the model is asked about a
+synthetic sweep of links (5–70 mph, grades to ±10%, lengths from 0.01 to 5 miles, ten times the
+longest training link) and must obey nine physical laws for this vehicle, using its FASTSim
+constants from `vehicles.toml`. Among them: a climb costs at least its potential energy more than
+flat road; steeper is never cheaper; a hill and its return cannot cost less than their road load;
+a longer link costs more; a descent cannot return more than the vehicle can recover (nothing, for
+a conventional, whose engine never stops); and no link costs more than it could possibly demand.
+Each sweep link is scored as a trip's first link and again after an identical link, as most links
+in a route are; a model must pass both.
+
+**A run with `physics_pass: 0.0` on any dataset is a discard**, however good its errors. The
+`run.log` detail block names each failed check and its worst case. `physics_violation_rate` and
+`long_link_violation_rate` say how far a failing model is from passing.
+
+The starting `train.py` passes by construction: it is the physics-bounded MLP from an earlier
+study, where a formula prices each link and the network only sets bounded dials inside it, so the
+laws hold for any weights. That holds only while the network sees nothing that tracks the link's
+own grade or length. `prev_grade_percent` and `prev_miles` equal them mid-route, and feeding them
+to the network broke the guarantee in that study. Other model families are allowed; they must
+pass the checks too.
+
+Two things about the data a model should know. The checks describe steady driving, and the data's
+averages are not steady: at a given average speed, a climbing link is more often one where the
+vehicle slows down, so its average cost already includes released kinetic energy. That is what
+the lookback inputs are for. And the HEV and charge-sustaining targets count battery energy one
+for one with fuel, so over a link the engine charging the battery shows up as extra energy.
 
 ## Constraints
 

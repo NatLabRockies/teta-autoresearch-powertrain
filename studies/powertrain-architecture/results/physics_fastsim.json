@@ -1,0 +1,568 @@
+{
+  "2017_Chevrolet_Bolt": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2022_Tesla_Model_3_RWD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2017_Toyota_Prius_Prime_Charge_Depleting": {
+    "passed": false,
+    "failed": [
+      "climb_floor"
+    ],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0408,
+        "worst_margin_gge": -0.0004955277876246382,
+        "worst_case": {
+          "speed_mph": 50.0,
+          "grade_pct": 1.0,
+          "distance_mi": 5.0
+        }
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 980,
+    "unreachable": 14.0
+  },
+  "2017_Toyota_Prius_Prime_Charge_Sustaining": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2016_Chevrolet_Volt_Charge_Depleting": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2016_Chevrolet_Volt_Charge_Sustaining": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2016_Toyota_Prius_Two_FWD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 790,
+    "unreachable": 51.0
+  },
+  "2022_Toyota_RAV4_Hybrid_LE": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1080,
+    "unreachable": 4.0
+  },
+  "2016_Toyota_Camry_4cyl_2WD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  },
+  "2022_Toyota_RAV4_XLE": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "finite": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "flat_energy_positive": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "monotone_in_grade": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "hill_round_trip": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "energy_grows_with_distance": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "climb_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "regen_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 1120,
+    "unreachable": 0.0
+  }
+}

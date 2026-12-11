@@ -160,6 +160,8 @@ def _links(journeys: int = 50, links: int = 4) -> pd.DataFrame:
             "speed_mph": rng.uniform(5, 70, count),
             "grade_percent": rng.uniform(-5, 5, count),
             "miles": rng.uniform(0.01, 0.5, count),
+            "sinuosity": rng.uniform(1.0, 1.5, count),
+            "turn_degrees": rng.uniform(0, 90, count),
             "energy_rate_gge": rng.uniform(-0.01, 0.05, count),
         }
     )
@@ -214,8 +216,33 @@ class BuildInputsTests(unittest.TestCase):
         sweep = pd.DataFrame(
             {"speed_mph": [30.0], "grade_percent": [0.0], "miles": [1.0]}
         )
-        matrix = contract.build_inputs(sweep)
-        np.testing.assert_array_equal(matrix[0, 3:], [0, 0, 0, 0])
+        row = dict(zip(contract.INPUT_COLUMNS, contract.build_inputs(sweep)[0]))
+        for column in (*contract.PREV_COLUMNS, contract.HAS_PREV):
+            self.assertEqual(row[column], 0.0, column)
+
+    def test_missing_geometry_takes_neutral_values(self) -> None:
+        sweep = pd.DataFrame(
+            {"speed_mph": [30.0], "grade_percent": [0.0], "miles": [1.0]}
+        )
+        row = dict(zip(contract.INPUT_COLUMNS, contract.build_inputs(sweep)[0]))
+        self.assertEqual(row["sinuosity"], 1.0)
+        self.assertEqual(row[contract.TURN], 0.0)
+
+    def test_a_first_link_has_no_turn(self) -> None:
+        df = _links(journeys=2, links=3)
+        matrix = contract.build_inputs(df)
+        turn = matrix[:, contract.INPUT_COLUMNS.index(contract.TURN)]
+        self.assertEqual(turn[0], 0.0)
+        self.assertEqual(turn[3], 0.0)
+        self.assertAlmostEqual(float(turn[1]), df["turn_degrees"].iloc[1], places=4)
+
+    def test_previous_sinuosity_follows_the_journey(self) -> None:
+        df = _links(journeys=1, links=3)
+        matrix = contract.build_inputs(df)
+        prev = matrix[:, contract.INPUT_COLUMNS.index("prev_sinuosity")]
+        np.testing.assert_allclose(
+            prev[1:], df["sinuosity"].to_numpy(dtype=np.float32)[:2]
+        )
 
 
 if __name__ == "__main__":

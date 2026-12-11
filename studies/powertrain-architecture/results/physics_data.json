@@ -1,0 +1,202 @@
+{
+  "2017_Chevrolet_Bolt": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 413
+  },
+  "2022_Tesla_Model_3_RWD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 415
+  },
+  "2017_Toyota_Prius_Prime_Charge_Depleting": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 376
+  },
+  "2017_Toyota_Prius_Prime_Charge_Sustaining": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 413
+  },
+  "2016_Chevrolet_Volt_Charge_Depleting": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 406
+  },
+  "2016_Chevrolet_Volt_Charge_Sustaining": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 452
+  },
+  "2016_Toyota_Prius_Two_FWD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 450
+  },
+  "2022_Toyota_RAV4_Hybrid_LE": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 455
+  },
+  "2016_Toyota_Camry_4cyl_2WD": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 442
+  },
+  "2022_Toyota_RAV4_XLE": {
+    "passed": true,
+    "failed": [],
+    "checks": {
+      "absolute_ceiling": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      },
+      "absolute_floor": {
+        "violation_rate": 0.0,
+        "worst_margin_gge": null,
+        "worst_case": {}
+      }
+    },
+    "implied_eta_drive": null,
+    "implied_eta_regen": null,
+    "flat_mpge": {},
+    "cases": 435
+  }
+}
