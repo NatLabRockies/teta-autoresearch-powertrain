@@ -15,7 +15,7 @@ traced back to the exact harness that made it as the harness keeps changing.
 | --- | --- | --- | --- | --- |
 | [usrse26-domain-context](studies/usrse26-domain-context/README.md) | Without domain constraints, does the agent optimize metric shortcuts instead of deployable models? (US-RSE 2026 talk) | `unguided`, `domain-guided` | `v0.1.0` (`4cc0f77`) | complete |
 | [bev-physics-study](studies/bev-physics-study/README.md) | Can the agent produce a model that passes physical-law checks, not just a low error? | `bev-aug31` | `v0.2.0` (`c4dcd72`) | complete |
-| [powertrain-architecture](studies/powertrain-architecture/README.md) | Does each vehicle and powertrain need its own model architecture, or do architectures carry across them? | 8 planned, one per vehicle | next release after `v0.4.0` | planned |
+| [powertrain-architecture](studies/powertrain-architecture/README.md) | Does each vehicle and powertrain need its own model architecture, or do architectures carry across them? | 8 planned, one per vehicle | `v0.4.0` (`3b2459b`) | planned |
 
 ## Layout
 

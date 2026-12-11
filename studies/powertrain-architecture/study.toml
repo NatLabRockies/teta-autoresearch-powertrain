@@ -2,9 +2,9 @@
 # Checked by tools/check_studies.py. (launch.toml beside it is what the
 # harness's `study` runner reads to create and start the sessions.)
 #
-# Planned: the harness release and the sessions are filled in when the
-# sessions are created from that release, and the dataset checksums when
-# scripts/prepare_data.py has written them.
+# Planned: the sessions are listed when they are created from the release
+# below, and the dataset checksums when scripts/prepare_data.py has written
+# them.
 
 [study]
 name = "powertrain-architecture"
@@ -18,5 +18,5 @@ sha256 = "" # one per dataset once prepared; see README.md
 
 [harness]
 repo = "https://github.com/NatLabRockies/teta-autoresearch"
-version = "" # the release after v0.4.0 that makes the template problem-agnostic
-commit = ""
+version = "v0.4.0"
+commit = "3b2459b5c1c972c858b688982f3425a046c5912c"

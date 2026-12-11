@@ -5,9 +5,9 @@ architectures carry across vehicles and powertrain types? A BEV regenerates on b
 does not, so they may want different models; within a powertrain, a 2017 Bolt and a 2022 Model 3
 may or may not.
 
-**Status.** Planned. Sessions will be created from the teta-autoresearch release after `v0.4.0`,
-the one that makes the template problem-agnostic, so that the RouteE problem comes entirely from
-this study's overlay.
+**Status.** Planned. Sessions will be created from teta-autoresearch `v0.4.0` (`3b2459b`), the
+release that makes the template problem-agnostic, so the RouteE problem comes entirely from this
+study's overlay.
 
 ## Design
 
